@@ -1,0 +1,93 @@
+*.log
+.DS_Store
+
+# Environment and secrets (sensitive)
+.env
+.env.backup
+.env.production
+.env.local
+.env.*.local
+.env.staging
+.env.testing
+.env.live
+.env.save
+.env.old
+.env.bak
+.env.copy
+.env.*.backup
+
+# Keys and credentials (sensitive)
+*.pem
+*.key
+!public/*.key
+/storage/*.key
+secrets/
+credentials/
+auth.json
+.netrc
+
+# NPM/Yarn auth (can contain tokens)
+.npmrc
+.yarnrc.yml
+.yarnrc
+
+# Certificates (sensitive with keys)
+*.crt
+*.csr
+*.pfx
+
+# Database dumps (may contain sensitive data)
+*.sql
+*.dump
+*.sqlite
+*.sqlite-journal
+
+# Logs (can contain stack traces, env values, queries)
+/storage/logs/*
+!/storage/logs/.gitignore
+
+# Blockchain deployment info (deployer address, tx hashes)
+/storage/app/blockchain/deployment-info.json
+
+# IDE and editor
+.phpactor.json
+.phpunit.result.cache
+/.fleet
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+
+# Dependencies and build
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/vendor
+
+# Laravel
+/storage/pail
+
+# Blockchain / wallet files (sensitive)
+/storage/app/blockchain/*.key
+/storage/app/blockchain/*.pem
+/storage/app/blockchain/wallets/
+/storage/app/blockchain/keystore/
+
+# NPM / Yarn
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Markdown files
+BLOCKCHAIN_SETUP.md
+
+# OS and misc
+Homestead.json
+Homestead.yaml
+Thumbs.db
+*.swp
+*.swo
+*~
