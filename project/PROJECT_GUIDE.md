@@ -168,7 +168,8 @@ APP_TIMEZONE=Asia/Riyadh
 BLOCKCHAIN_ENABLED=true
 BLOCKCHAIN_NETWORK=amoy
 BLOCKCHAIN_CHAIN_ID=80002
-BLOCKCHAIN_RPC_URL=https://polygon-amoy.drpc.org
+# Use rpc-amoy.polygon.technology (polygon-amoy.drpc.org does NOT support eth_getTransactionReceipt)
+BLOCKCHAIN_RPC_URL=https://rpc-amoy.polygon.technology
 BLOCKCHAIN_CONTRACT_ADDRESS=paste your address
 BLOCKCHAIN_ADMIN_PRIVATE_KEY=your_private_key_here
 ```

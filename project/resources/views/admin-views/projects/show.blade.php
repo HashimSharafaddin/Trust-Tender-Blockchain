@@ -211,7 +211,23 @@
                                     </p>
 
                                 </div>
+
+
+
+                                @if($bid->technical_status != 0  && $project->status == \App\Models\Project::STATUS_COMPLETED)
+                                <div >
+                                    @if($bid->technical_status != \App\Models\Bid::TECHNICAL_STATUS_PENDING)
+                                    <a href="{{ route('admin.projects.bids.details', $bid->id) }}"
+                                       class="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600">
+                                        {{ translate('showing') }}
+                                    </a>
+                                    @endif
+                                </div>
+                                @endif
+
                             </div>
+
+
                             <div class="ml-4">
                                 <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
                                         <?php if($bid->technical_status === \App\Models\Bid::TECHNICAL_STATUS_PENDING): ?>
@@ -227,19 +243,22 @@
                             </div>
 
 
-                            @if($bid->details && $project->status == \App\Models\Project::STATUS_COMPLETED)
+                            @if($project->status == \App\Models\Project::STATUS_COMPLETED)
                             <div class="ml-4 flex flex-col gap-2 items-end">
                                     <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
-
                                         @if($bid->status == 1)
                                             bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-800
                                         @else
                                             bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-500
                                         @endif">
-                                        {{ $bid->status == 1 ? translate('winner') : translate('loser')   }}
+                                        {{ $bid->status == 1 ? translate('winner') : translate('loser') }}
                                     </span>
-
-
+                                    @if($bid->decrypted_file_path)
+                                    <a href="{{ route('admin.projects.bids.download', $bid->id) }}"
+                                       class="flex items-center justify-center rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-600">
+                                        {{ translate('download') }} {{ translate('bid_file') }}
+                                    </a>
+                                    @endif
                             </div>
                             @endif
 

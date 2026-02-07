@@ -1,3 +1,6 @@
+// Load Web3Service first so it is available before Alpine/components that need it (e.g. open tender page)
+import './web3-global.js';
+
 import './bootstrap';
 import Alpine from 'alpinejs';
 import ApexCharts from 'apexcharts';
@@ -5,8 +8,6 @@ import ApexCharts from 'apexcharts';
 // flatpickr
 import flatpickr from 'flatpickr';
 import 'flatpickr/dist/flatpickr.min.css';
-
-// Web3Service is loaded by web3-global.js (runs first) and set on window.Web3Service
 
 window.Alpine = Alpine;
 window.ApexCharts = ApexCharts;

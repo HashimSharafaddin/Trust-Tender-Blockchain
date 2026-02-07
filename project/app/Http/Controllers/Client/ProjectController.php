@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\ArchivedDocument;
 use App\Services\BlockchainService;
+use App\Services\BidFileService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
@@ -942,6 +943,30 @@ class ProjectController extends Controller
     }
 
     /**
+     * Download decrypted bid file (available after project is opened).
+     */
+    public function downloadBidFile($bidId)
+    {
+        $client = Auth::guard('client')->user();
+        $bid = \App\Models\Bid::with('project')->findOrFail($bidId);
+
+        if ($bid->project->client_id !== $client->id) {
+            abort(403, translate('unauthorized_access'));
+        }
+
+        if ($bid->project->status < Project::STATUS_COMPLETED) {
+            return redirect()->back()->with('error', translate('bid_file_not_available_yet'));
+        }
+
+        if (!$bid->decrypted_file_path || !Storage::disk('public')->exists($bid->decrypted_file_path)) {
+            return redirect()->back()->with('error', translate('file_not_found'));
+        }
+
+        $filename = 'bid_' . $bid->bid_code . '.' . ($bid->file_extension ?: 'bin');
+        return Storage::disk('public')->download($bid->decrypted_file_path, $filename);
+    }
+
+    /**
      * Download an attachment file.
      */
     public function downloadAttachment($id)
@@ -1641,6 +1666,9 @@ class ProjectController extends Controller
             return redirect()->route('client.projects.show', $project->id)
                 ->with('error', translate('error_occurred') . ': ' . $e->getMessage());
         }
+
+        // Decrypt bid files and save to storage (after project opened)
+        app(BidFileService::class)->decryptBidFilesForProject($project);
 
         // Notify admin when client opens project
         $data = [

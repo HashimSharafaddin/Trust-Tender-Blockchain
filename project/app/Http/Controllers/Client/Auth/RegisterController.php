@@ -9,6 +9,7 @@ use App\Models\ArchivedDocument;
 use App\Services\CryptoService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules\Password;
@@ -67,6 +68,9 @@ class RegisterController extends Controller{
         // Generate wallet before creating the client (non-EVM, for app use)
         $wallet = $this->cryptoService->createWallet();
 
+        // Encrypt RSA private key for secure storage (used to decrypt bid files)
+        $encryptedPrivateKey = Crypt::encryptString($wallet['private_key']);
+
         // EVM address from Connect Wallet (client-side); no server-side private key stored
         $evmAddress = $blockchainEnabled ? trim($validated['evm_address']) : null;
 
@@ -83,6 +87,7 @@ class RegisterController extends Controller{
             'evm_address' => $evmAddress,
             'evm_encrypted_private_key' => null, // Client-side wallet only; user signs in browser
             'public_key' => $wallet['public_key'],
+            'encrypted_private_key' => $encryptedPrivateKey,
             'verification_status' => 0, // Unapproved by default
             'verified_at' => null,
         ]);

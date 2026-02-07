@@ -178,6 +178,13 @@ Route::group(['prefix' => 'admin', 'namespace' => 'Admin', 'as' => 'admin.'], fu
             Route::get('/ready', [AdminProjectController::class, 'ready'])->name('ready');
             Route::get('/completed', [AdminProjectController::class, 'completed'])->name('completed');
             Route::get('/{id}', [AdminProjectController::class, 'show'])->name('show');
+
+
+            Route::get('/bids/{bidId}/details', [AdminProjectController::class, 'bidInfo'])->name('bids.details');
+            Route::get('/bids/{bidId}/download', [AdminProjectController::class, 'downloadBidFile'])->name('bids.download');
+
+
+
         });
 
 
@@ -260,6 +267,7 @@ Route::group(['prefix' => 'client', 'namespace' => 'Client', 'as' => 'client.'],
 
             // Bid details Routes
             Route::get('/bids/{bidId}/details', [ClientProjectController::class, 'bidInfo'])->name('bids.details');
+            Route::get('/bids/{bidId}/download', [ClientProjectController::class, 'downloadBidFile'])->name('bids.download');
 
 
 
@@ -325,6 +333,7 @@ Route::group(['prefix' => 'contractor', 'namespace' => 'Contractor', 'as' => 'co
 
             // Bid details Routes
             Route::get('/bids/{bidId}', [ContractorProjectController::class, 'bidInfo'])->name('bids.details');
+            Route::get('/bids/{bidId}/download', [ContractorProjectController::class, 'downloadBidFile'])->name('bids.download');
 
 
 

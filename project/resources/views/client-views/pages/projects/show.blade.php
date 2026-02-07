@@ -422,10 +422,10 @@
 
 
                                     @if($bid->technical_status != 0  && $project->status == \App\Models\Project::STATUS_COMPLETED)
-                                    <div class="ml-4">
+                                    <div >
                                         @if($bid->technical_status != \App\Models\Bid::TECHNICAL_STATUS_PENDING)
                                         <a href="{{ route('client.projects.bids.details', $bid->id) }}"
-                                           class="flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600">
+                                           class="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600">
                                             {{ translate('showing') }}
                                         </a>
                                         @endif

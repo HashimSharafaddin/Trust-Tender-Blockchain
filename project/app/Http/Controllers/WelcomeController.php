@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Project;
+use App\Models\Contractor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,7 +27,14 @@ class WelcomeController extends Controller{
             return redirect()->route('contractor.dashboard');
         }
 
+        // Real statistics from database for Platform Statistics section
+        $stats = [
+            'active_projects' => Project::where('status', Project::STATUS_ACTIVE)->count(),
+            'contractors' => Contractor::count(),
+            'completed_tenders' => Project::where('status', Project::STATUS_COMPLETED)->count(),
+        ];
+
         // If not authenticated, show welcome page
-        return view('welcome', ['title' => 'Welcome']);
+        return view('welcome', ['title' => 'Welcome', 'stats' => $stats]);
     }
 }

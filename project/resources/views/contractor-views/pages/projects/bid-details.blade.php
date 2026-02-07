@@ -70,9 +70,36 @@
             <h3 class="mb-4 text-lg font-semibold text-gray-800 dark:text-white/90">{{ translate('bid_information') }}</h3>
 
             <div class="space-y-4">
+
+
+                <div>
+                    <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-400">
+                        {{ translate('submitted_on') }}
+                    </label>
+                    <p class="text-sm text-gray-800 dark:text-white/90">{{ $bid->created_at->format('Y-m-d H:i') }}</p>
+                </div>
+
+
                 <div>
                     <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-400">
                         {{ translate('current_status') }}
+                    </label>
+                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                        @if($bid->technical_status === \App\Models\Bid::STATUS_PENDING)
+                            bg-orange-100 text-orange-800 dark:bg-orange-500/15 dark:text-orange-500
+                        @elseif($bid->technical_status === \App\Models\Bid::STATUS_WINNER)
+                            bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-500
+                        @else
+                            bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-500
+                        @endif">
+                        {{ $bid->bid_status_label }}
+                    </span>
+                </div>
+
+
+                <div>
+                    <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-400">
+                        {{ translate('technical_evaluation') }}
                     </label>
                     <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
                         @if($bid->technical_status === \App\Models\Bid::TECHNICAL_STATUS_PENDING)
@@ -86,30 +113,7 @@
                     </span>
                 </div>
 
-                <div>
-                    <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-400">
-                        {{ translate('submitted_on') }}
-                    </label>
-                    <p class="text-sm text-gray-800 dark:text-white/90">{{ $bid->created_at->format('Y-m-d H:i') }}</p>
-                </div>
 
-                @if($project->status >= \App\Models\Project::STATUS_READY_FOR_OPENING && $bid->bid_code)
-                <div>
-                    <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-400">
-                        {{ translate('bid_code') }}
-                    </label>
-                    <p class="text-sm text-gray-800 dark:text-white/90">{{ $bid->bid_code }}</p>
-                </div>
-                @endif
-
-                @if($bid->details)
-                <div>
-                    <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-400">
-                        {{ translate('bid_details') }}
-                    </label>
-                    <div class="text-sm text-gray-800 dark:text-white/90 whitespace-pre-wrap">{{ $bid->details }}</div>
-                </div>
-                @endif
 
                 @if($bid->amount)
                 <div>
@@ -121,6 +125,27 @@
                 @endif
 
 
+                @if($bid->details)
+                <div>
+                    <label class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-400">
+                        {{ translate('bid_details') }}
+                    </label>
+                    <div class="text-sm text-gray-800 dark:text-white/90 whitespace-pre-wrap">{{ $bid->details }}</div>
+                </div>
+                @endif
+
+
+                @if($project->status >= \App\Models\Project::STATUS_COMPLETED && $bid->decrypted_file_path)
+                <div>
+                    <a href="{{ route('contractor.projects.bids.download', $bid->id) }}"
+                       class="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600">
+                        <svg class="mr-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        {{ translate('bid_file') }} - {{ translate('download') }}
+                    </a>
+                </div>
+                @endif
 
                 @if(!empty($formattedConditions))
                 <div class="mt-4 ">

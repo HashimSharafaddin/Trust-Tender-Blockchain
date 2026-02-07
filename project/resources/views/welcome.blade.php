@@ -614,15 +614,15 @@
 
                         <div class="space-y-6">
                             <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ translate('stat_active_projects') }}</div>
+                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ number_format($stats['active_projects'] ?? 0) }}</div>
                                 <div class="text-gray-600 dark:text-gray-400 text-lg">{{ translate('stat_active_projects_label') }}</div>
                             </div>
                             <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ translate('stat_registered_contractors') }}</div>
+                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ number_format($stats['contractors'] ?? 0) }}</div>
                                 <div class="text-gray-600 dark:text-gray-400 text-lg">{{ translate('stat_registered_contractors_label') }}</div>
                             </div>
                             <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ translate('stat_successful_tenders') }}</div>
+                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ number_format($stats['completed_tenders'] ?? 0) }}</div>
                                 <div class="text-gray-600 dark:text-gray-400 text-lg">{{ translate('stat_successful_tenders_label') }}</div>
                             </div>
                         </div>

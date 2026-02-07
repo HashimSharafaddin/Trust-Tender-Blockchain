@@ -23,6 +23,7 @@ class Client extends Authenticatable{
         'evm_address',
         'evm_encrypted_private_key',
         'public_key',
+        'encrypted_private_key',
         'verification_status',
         'verified_at',
         'logo',
@@ -31,6 +32,7 @@ class Client extends Authenticatable{
     protected $hidden = [
         'password',
         'remember_token',
+        'encrypted_private_key',
     ];
 
     protected function casts(): array{

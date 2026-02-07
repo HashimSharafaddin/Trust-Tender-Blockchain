@@ -22,7 +22,8 @@ return [
 
     'chain_id' => env('BLOCKCHAIN_CHAIN_ID', '137'), // Polygon Mainnet: 137, Mumbai: 80001
 
-    'rpc_url' => env('BLOCKCHAIN_RPC_URL', 'https://polygon-rpc.com'),
+    // RPC URL - must support eth_getTransactionReceipt (drpc.org polygon-amoy does NOT). Test with: node scripts/blockchain/test-rpc-endpoint.mjs <url>
+    'rpc_url' => env('BLOCKCHAIN_RPC_URL', 'https://rpc-amoy.polygon.technology'),
 
     /*
     |--------------------------------------------------------------------------

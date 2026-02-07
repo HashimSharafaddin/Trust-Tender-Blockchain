@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\Bid;
 use App\Services\BlockchainService;
+use App\Services\BidFileService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 use Carbon\Carbon;
 
 class ProjectController extends Controller{
@@ -237,6 +239,25 @@ class ProjectController extends Controller{
     }
 
     /**
+     * Download decrypted bid file (available after project is opened).
+     */
+    public function downloadBidFile($bidId)
+    {
+        $bid = Bid::with('project')->findOrFail($bidId);
+
+        if ($bid->project->status < Project::STATUS_COMPLETED) {
+            return redirect()->back()->with('error', translate('bid_file_not_available_yet'));
+        }
+
+        if (!$bid->decrypted_file_path || !Storage::disk('public')->exists($bid->decrypted_file_path)) {
+            return redirect()->back()->with('error', translate('file_not_found'));
+        }
+
+        $filename = 'bid_' . $bid->bid_code . '.' . ($bid->file_extension ?: 'bin');
+        return Storage::disk('public')->download($bid->decrypted_file_path, $filename);
+    }
+
+    /**
      * Select winner for a project (after it has been opened).
      * This calls the blockchain contract which automatically selects the lowest compliant bid.
      */
@@ -324,6 +345,9 @@ class ProjectController extends Controller{
 
             DB::commit();
 
+            // Decrypt bid files and save to storage (after project opened)
+            app(BidFileService::class)->decryptBidFilesForProject($project);
+
             return redirect()->route('admin.projects.show', $project->id)
                 ->with('success', translate('winner_selected_successfully') . ($winnerAddress ? ' (Address: ' . substr($winnerAddress, 0, 10) . '...)' : ''));
         } catch (\Exception $e) {
@@ -336,5 +360,47 @@ class ProjectController extends Controller{
                 ->with('error', translate('error_occurred') . ': ' . $e->getMessage());
         }
     }
+
+
+
+
+    public function bidInfo($bidId){
+
+//        $client = Auth::guard('client')->user();
+        $bid = \App\Models\Bid::with('project')->findOrFail($bidId);
+
+        // Verify the bid belongs to a project owned by the client
+//        if ($bid->project->client_id !== $client->id) {
+//            abort(403, translate('unauthorized_access'));
+//        }
+
+        // Check if project is in Technical Evaluation status
+        if ($bid->project->status !== Project::STATUS_COMPLETED) {
+            return redirect()->route('client.projects.show', $bid->project->id)
+                ->with('error', translate('project_not_in_technical_evaluation'));
+        }
+
+        // Format conditions for display
+        $formattedConditions = [];
+        if ($bid->conditions) {
+            $conditions = is_string($bid->conditions) ? json_decode($bid->conditions, true) : $bid->conditions;
+            if (is_array($conditions)) {
+                $formattedConditions = \App\Helpers\ConfigHelper::formatConditionsForDisplay(json_encode($conditions));
+            }
+        }
+
+        return view('admin-views.projects.bid-details', [
+            'title' => translate('bid_information'),
+            'bid' => $bid,
+            'project' => $bid->project,
+            'formattedConditions' => $formattedConditions
+        ]);
+    }
+
+
+
+
+
+
 }
 

@@ -12,7 +12,7 @@
     <link rel="alternate icon" type="image/png" href="{{ asset('images/logo/logo-icon.png') }}">
 
     <!-- Scripts -->
-    @vite(['resources/css/app.css', 'resources/js/web3-global.js', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Theme Store -->
     <script>

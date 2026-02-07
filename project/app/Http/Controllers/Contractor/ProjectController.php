@@ -367,7 +367,28 @@ class ProjectController extends Controller{
         ]);
     }
 
+    /**
+     * Download decrypted bid file (available after project is opened; contractor can only download own bid).
+     */
+    public function downloadBidFile($bidId)
+    {
+        $contractor = Auth::guard('contractor')->user();
+        $bid = \App\Models\Bid::with('project')->findOrFail($bidId);
 
+        if ($bid->contractor_id !== $contractor->id) {
+            abort(403, translate('unauthorized_access'));
+        }
 
+        if ($bid->project->status < \App\Models\Project::STATUS_COMPLETED) {
+            return redirect()->back()->with('error', translate('bid_file_not_available_yet'));
+        }
+
+        if (!$bid->decrypted_file_path || !\Illuminate\Support\Facades\Storage::disk('public')->exists($bid->decrypted_file_path)) {
+            return redirect()->back()->with('error', translate('file_not_found'));
+        }
+
+        $filename = 'bid_' . $bid->bid_code . '.' . ($bid->file_extension ?: 'bin');
+        return \Illuminate\Support\Facades\Storage::disk('public')->download($bid->decrypted_file_path, $filename);
+    }
 }
 

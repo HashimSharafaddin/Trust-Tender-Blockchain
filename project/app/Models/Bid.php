@@ -19,6 +19,7 @@ class Bid extends Model
         'on_chain_hash',
         'transaction_hash',
         'encrypted_file_path',
+        'decrypted_file_path',
         'file_extension',
         'bid_code',
         'bid_hash',
@@ -42,6 +43,14 @@ class Bid extends Model
     public const TECHNICAL_STATUS_PENDING = 0;
     public const TECHNICAL_STATUS_MATCHED = 1;
     public const TECHNICAL_STATUS_NOT_MATCHED = 2;
+
+
+    public const STATUS_PENDING = 0;
+    public const STATUS_WINNER = 1;
+    public const STATUS_LOOSER = 2;
+
+
+
 
     /**
      * Check if bid is pending technical evaluation
@@ -87,6 +96,22 @@ class Bid extends Model
                 return translate('matched_with_specifications');
             case self::TECHNICAL_STATUS_NOT_MATCHED:
                 return translate('not_matched');
+            default:
+                return translate('unknown');
+        }
+    }
+    /**
+     * Get technical status label
+     */
+    public function getBidStatusLabelAttribute(): string
+    {
+        switch ($this->status) {
+            case self::STATUS_PENDING:
+                return translate('pending');
+            case self::STATUS_WINNER:
+                return translate('winner');
+            case self::STATUS_LOOSER:
+                return translate('loser');
             default:
                 return translate('unknown');
         }
