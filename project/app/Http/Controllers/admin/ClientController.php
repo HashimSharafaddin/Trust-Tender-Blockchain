@@ -87,7 +87,7 @@ class ClientController extends Controller{
         ];
 
         DB::table('notifications')->insert([
-            'for_admin' => 0,
+            'for_admin' => false,
             'data' => json_encode($data),
             'client_id' => $id,
             'status' => 0,

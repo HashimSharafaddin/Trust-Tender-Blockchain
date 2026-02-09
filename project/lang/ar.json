@@ -752,7 +752,7 @@
     "notification_new_project_title": "تمت إضافة مشروع جديد",
     "notification_new_project_description": "أضاف العميل {company_name} مشروعًا جديدًا {project_title}",
     "notification_new_bid_title": "تم تقديم عرض جديد",
-    "notification_new_bid_description": "قدم المقاول {company_name} عرضًا جديدًا لمناقصتك {project_title}",
+    "notification_new_bid_description": "قدم أحد المقاولون عرضًا جديدًا لمناقصتك {project_title}",
     "notification_project_deadline_title": "تم الوصول إلى موعد نهائي للمشروع",
     "notification_project_deadline_description": "تم الوصول إلى الموعد النهائي للمشروع {project_title}",
     "notification_bid_rejected_title": "تم رفض العرض",

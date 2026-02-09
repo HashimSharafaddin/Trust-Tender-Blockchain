@@ -198,9 +198,7 @@
     <div class="rounded-2xl border border-gray-200 bg-white pt-4 dark:border-gray-800 dark:bg-white/[0.03]">
         <!-- Header -->
         <div class="flex flex-col gap-2 px-5 mb-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-<!--            <div>-->
-<!--                <h3 class="text-lg font-semibold text-gray-800 dark:text-white/90">Latest Transactions</h3>-->
-<!--            </div>-->
+
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <form>
                     <div class="relative">
@@ -265,7 +263,7 @@
                                                     </svg>
                                                 </button>
                                             </x-slot>
-        
+
                                             <x-slot name="content">
                                                 <a href="#" class="flex w-full px-3 py-2 font-medium {{ $textAlign }} text-gray-500 rounded-lg text-theme-xs hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-gray-300" role="menuitem">
                                                     {{ translate('view_more') }}

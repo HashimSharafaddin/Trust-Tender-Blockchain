@@ -380,7 +380,7 @@ class BidController extends Controller{
                 'project_id' => $project->id,
                 'contractor_id' => $contractor->id,
                 'details' => $validated['details'],
-                'amount' => $validated['amount'] ?? null,
+                'amount' => null, // Amount is stored only on blockchain, not in DB during bid creation
                 'conditions' => json_encode($conditions),
                 'technical_hash' => $technicalHash,
                 'on_chain_hash' => $onChainHash,
@@ -401,10 +401,10 @@ class BidController extends Controller{
                 'description' => 'new bid is presented',
                 'client_id' => $project->client_id,
                 'project_title' => $project->title,
-                'company_name' => $contractor->company_name,
+                'company_name' => null,
                 'type' => 'new_bid',
                 'project_id' => $project->id,
-                'contractor_id' => $contractor->id,
+                'contractor_id' => null,
             ];
             DB::table('notifications')->insert([
                 'for_admin' => 0,
@@ -509,7 +509,7 @@ class BidController extends Controller{
             'project_id' => $project->id,
             'contractor_id' => $contractor->id,
             'details' => $validated['details'],
-            'amount' => $validated['amount'] ?? null,
+            'amount' => null, // Amount is stored only on blockchain, not in DB during bid creation
             'conditions' => $validated['conditions'],
             'technical_hash' => $technicalHash,
             'on_chain_hash' => $onChainHash,

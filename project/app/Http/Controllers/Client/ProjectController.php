@@ -745,7 +745,7 @@ class ProjectController extends Controller
         ];
 
         DB::table('notifications')->insert([
-            'for_admin' => 1,
+            'for_admin' => true,
             'data' => json_encode($data),
             'client_id' => $client->id,
             'status' => 0,
@@ -1022,7 +1022,7 @@ class ProjectController extends Controller
         ];
 
         DB::table('notifications')->insert([
-            'for_admin' => 1,
+            'for_admin' => true,
             'data' => json_encode($data),
             'client_id' => $client->id,
             'status' => 0,
@@ -1615,27 +1615,60 @@ class ProjectController extends Controller
                 throw new \Exception('Could not map blockchain winner to a bid in the database.');
             }
 
-            // Optional sanity check: on-chain amount should match DB amount (rounded to int, same as on-chain submission)
-            if ($winningAmount !== null && $winningAmount !== '') {
-                $dbRounded = (int) round((float) ($winnerBid->amount ?? 0));
-                if ((string) $dbRounded !== (string) $winningAmount) {
-                    Log::warning('Winning amount mismatch (chain vs DB)', [
+            // Fetch winner bid amount from blockchain
+            $winnerBidAmount = null;
+            try {
+                $bidsCount = $blockchain->getBidsCount($projectOnChainId);
+                // Iterate through bids to find the winner bid index
+                for ($bidIndex = 0; $bidIndex < $bidsCount; $bidIndex++) {
+                    $bidData = $blockchain->getBid($projectOnChainId, $bidIndex);
+                    $bidderAddress = strtolower(trim($bidData['bidder'] ?? ''));
+                    $bidHash = strtolower(trim($bidData['bidHash'] ?? ''));
+
+                    // Match by bidder address or bid hash
+                    if ($winnerAddress && $bidderAddress === strtolower(trim($winnerAddress))) {
+                        $winnerBidAmount = $bidData['amount'] ?? null;
+                        break;
+                    } elseif ($winningBidHash && $bidHash === strtolower(trim($winningBidHash))) {
+                        $winnerBidAmount = $bidData['amount'] ?? null;
+                        break;
+                    }
+                }
+
+                if ($winnerBidAmount === null) {
+                    Log::warning('Could not find winner bid amount from blockchain', [
                         'project_id' => $project->id,
-                        'winner_bid_id' => $winnerBid->id,
-                        'chain_winning_amount' => $winningAmount,
-                        'db_amount' => $winnerBid->amount,
-                        'db_amount_rounded' => $dbRounded,
+                        'winner_address' => $winnerAddress,
+                        'winning_bid_hash' => $winningBidHash,
+                        'bids_count' => $bidsCount,
                     ]);
+                    // Fallback to winningAmount from transaction receipt if available
+                    if ($winningAmount !== null && $winningAmount !== '') {
+                        $winnerBidAmount = $winningAmount;
+                    }
+                }
+            } catch (\Throwable $e) {
+                Log::error('Failed to fetch winner bid amount from blockchain', [
+                    'project_id' => $project->id,
+                    'error' => $e->getMessage(),
+                ]);
+                // Fallback to winningAmount from transaction receipt if available
+                if ($winningAmount !== null && $winningAmount !== '') {
+                    $winnerBidAmount = $winningAmount;
                 }
             }
 
             // Update bids outcome:
-            // - status=1 => winner
+            // - status=1 => winner (with amount from blockchain)
             // - status=2 => loser (all non-winners)
             $bidsToUpdate = \App\Models\Bid::where('project_id', $project->id)->get();
             foreach ($bidsToUpdate as $bid) {
                 if ($bid->id === $winnerBid->id) {
                     $bid->status = 1;
+                    // Save the bid amount retrieved from blockchain
+                    if ($winnerBidAmount !== null) {
+                        $bid->amount = (float) $winnerBidAmount;
+                    }
                 } else {
                     $bid->status = 2;
                 }

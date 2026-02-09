@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ translate('welcome') }} - {{ translate('platform_name') }}</title>
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo/logo-icon.svg') }}">
-    <link rel="alternate icon" type="image/png" href="{{ asset('images/logo/logo-icon.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo/logo-icon.svg') }}?v=2">
+    <link rel="alternate icon" type="image/png" href="{{ asset('images/logo/logo-icon.png') }}?v=2">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <!-- Theme Store -->

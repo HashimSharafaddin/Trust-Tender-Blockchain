@@ -8,8 +8,8 @@
 
     <title>{{ $title ?? 'Client Dashboard' }}</title>
 
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo/logo-icon.svg') }}">
-    <link rel="alternate icon" type="image/png" href="{{ asset('images/logo/logo-icon.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo/logo-icon.svg') }}?v=2">
+    <link rel="alternate icon" type="image/png" href="{{ asset('images/logo/logo-icon.png') }}?v=2">
 
     <!-- Scripts (app.js imports web3-global first so Web3Service is ready for open tender, etc.) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])

@@ -104,7 +104,7 @@ class RegisterController extends Controller{
         ];
 
         DB::table('notifications')->insert([
-            'for_admin' => 1,
+            'for_admin' => true,
             'data' => json_encode($data),
             'client_id' => $client->id,
             'status' => 0,

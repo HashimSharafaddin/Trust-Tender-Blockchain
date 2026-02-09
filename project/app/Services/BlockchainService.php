@@ -1060,6 +1060,60 @@ class BlockchainService
     }
 
     /**
+     * Get bid data from blockchain by project ID and bid index
+     *
+     * @param int $projectId The project ID
+     * @param int $bidIndex The bid index (0-based)
+     * @return array Bid data including amount, bidder, hashes, etc.
+     * @throws Exception
+     */
+    public function getBid(int $projectId, int $bidIndex): array
+    {
+        try {
+            if (!$this->isConnected) {
+                throw new Exception('Blockchain is disabled or not configured.');
+            }
+
+            $rpcUrl = $this->getRpcUrl();
+            $abiPath = config('blockchain.abi_path');
+
+            if (!$rpcUrl) {
+                throw new Exception('BLOCKCHAIN_RPC_URL is not configured.');
+            }
+            if (!$abiPath || !File::exists($abiPath)) {
+                throw new Exception('Contract ABI file not found at: ' . ($abiPath ?: '(null)'));
+            }
+
+            $payload = $this->runNodeScript(base_path('scripts/blockchain/getBid.mjs'), [
+                '--rpcUrl', $rpcUrl,
+                '--contractAddress', $this->contractAddress,
+                '--abiPath', $abiPath,
+                '--projectId', (string) $projectId,
+                '--bidIndex', (string) $bidIndex,
+            ]);
+
+            Log::info('BlockchainService::getBid - RETRIEVED', [
+                'project_id' => $projectId,
+                'bid_index' => $bidIndex,
+                'bidder' => $payload['bidder'] ?? null,
+                'amount' => $payload['amount'] ?? null,
+                'contract_address' => $this->contractAddress,
+                'mode' => 'node+ethers',
+            ]);
+
+            return $payload;
+        } catch (Exception $e) {
+            Log::error('BlockchainService::getBid failed', [
+                'error' => $e->getMessage(),
+                'project_id' => $projectId,
+                'bid_index' => $bidIndex,
+                'trace' => $e->getTraceAsString(),
+            ]);
+            throw new Exception('Failed to get bid from blockchain: ' . $e->getMessage(), 0, $e);
+        }
+    }
+
+    /**
      * Get bids count for a project
      *
      * @param int $projectId The project ID
@@ -1069,26 +1123,37 @@ class BlockchainService
     public function getBidsCount(int $projectId): int
     {
         try {
-            if ($this->isConnected) {
-                // TODO: Implement actual blockchain interaction
-                // $web3 = new Web3($this->getRpcUrl());
-                // $contract = $web3->contract($this->contractAddress, $this->getABI());
-                // $result = $contract->call('getBidsCount', [$projectId]);
-                // return (int) $result;
+            if (!$this->isConnected) {
+                throw new Exception('Blockchain is disabled or not configured.');
             }
 
-            // Stub: Return random count for testing
-            $fakeCount = rand(0, 10);
+            $rpcUrl = $this->getRpcUrl();
+            $abiPath = config('blockchain.abi_path');
 
-            Log::info('BlockchainService::getBidsCount - STUB MODE', [
-                'project_id' => $projectId,
-                'count' => $fakeCount,
-                'contract_method' => 'getBidsCount',
-                'contract_address' => $this->contractAddress,
-                'mode' => 'stub',
+            if (!$rpcUrl) {
+                throw new Exception('BLOCKCHAIN_RPC_URL is not configured.');
+            }
+            if (!$abiPath || !File::exists($abiPath)) {
+                throw new Exception('Contract ABI file not found at: ' . ($abiPath ?: '(null)'));
+            }
+
+            $payload = $this->runNodeScript(base_path('scripts/blockchain/getBidsCount.mjs'), [
+                '--rpcUrl', $rpcUrl,
+                '--contractAddress', $this->contractAddress,
+                '--abiPath', $abiPath,
+                '--projectId', (string) $projectId,
             ]);
 
-            return $fakeCount;
+            $bidsCount = isset($payload['bidsCount']) ? (int) $payload['bidsCount'] : 0;
+
+            Log::info('BlockchainService::getBidsCount - RETRIEVED', [
+                'project_id' => $projectId,
+                'bids_count' => $bidsCount,
+                'contract_address' => $this->contractAddress,
+                'mode' => 'node+ethers',
+            ]);
+
+            return $bidsCount;
         } catch (Exception $e) {
             Log::error('BlockchainService::getBidsCount failed', [
                 'error' => $e->getMessage(),

@@ -40,10 +40,17 @@ Route::get('/locale/{locale}', [LocaleController::class, 'switchLocale'])->name(
 
 // Favicon: serve app logo (browsers often request /favicon.ico)
 Route::get('/favicon.ico', function () {
-    $path = public_path('images/logo/logo-icon.png');
-    return file_exists($path)
-        ? response()->file($path, ['Content-Type' => 'image/png'])
-        : abort(404);
+    $path = public_path('favicon.ico');
+    if (!file_exists($path)) {
+        $path = public_path('images/logo/logo-icon.png');
+    }
+    if (!file_exists($path)) {
+        return abort(404);
+    }
+    return response()->file($path, [
+        'Content-Type' => 'image/png',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
 });
 
 // Welcome Page (Public)

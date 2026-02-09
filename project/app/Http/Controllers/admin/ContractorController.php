@@ -99,7 +99,7 @@ class ContractorController extends Controller
         ];
 
         DB::table('notifications')->insert([
-            'for_admin' => 0,
+            'for_admin' => false,
             'data' => json_encode($data),
             'contractor_id' => $id,
             'status' => 0,

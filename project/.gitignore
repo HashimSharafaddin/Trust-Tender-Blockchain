@@ -82,7 +82,7 @@ yarn-error.log*
 .pnpm-debug.log*
 
 # Markdown files
-BLOCKCHAIN_SETUP.md
+#BLOCKCHAIN_SETUP.md
 
 # OS and misc
 Homestead.json
