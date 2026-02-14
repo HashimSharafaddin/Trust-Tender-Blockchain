@@ -141,7 +141,7 @@
 
     {{-- Nearest deadlines && Top projects by bids --}}
     <div class="col-span-12 space-y-6 xl:col-span-8">
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-8">
 
             {{-- Nearest deadlines --}}
             <div class="h-full min-h-[420px] rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-800 dark:bg-white/[0.03] sm:p-6 flex flex-col">

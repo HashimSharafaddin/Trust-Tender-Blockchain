@@ -69,7 +69,7 @@
     <div class="pt-8 pb-7 flex justify-center shrink-0">
         <a href="/admin/dashboard" class="inline-block max-w-full">
             <img x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
-                class="dark:hidden max-w-[150px] max-h-[40px] w-[150px] h-[40px] object-contain block" src="/images/logo/logo.png" alt="Logo" width="150" height="40" />
+                class="dark:hidden max-w-[150px] max-h-[80px] w-[150px] h-[80px] object-contain block" src="/images/logo/logo.png" alt="Logo" width="150" height="40" />
             <img x-show="$store.sidebar.isExpanded || $store.sidebar.isHovered || $store.sidebar.isMobileOpen"
                 class="hidden dark:block max-w-[150px] max-h-[40px] w-[150px] h-[40px] object-contain block" src="/images/logo/logo-dark.png" alt="Logo" width="150" height="40" />
             <img x-show="!$store.sidebar.isExpanded && !$store.sidebar.isHovered && !$store.sidebar.isMobileOpen"
@@ -219,8 +219,8 @@
             </div>
         </nav>
 
- 
-    
+
+
     </div>
 </aside>
 

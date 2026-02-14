@@ -706,7 +706,11 @@ CONFIG,
             // Validate AES key length
             if (strlen($aesKey) !== self::AES_KEY_LENGTH) {
                 openssl_free_key($privateKeyResource);
-                throw new Exception('Invalid AES key length after decryption');
+                $len = strlen($aesKey);
+                $hint = ($len === 256) // RSA-2048 block size - wrong key produces full block
+                    ? ' (likely key mismatch: private key does not match the public key used to encrypt)'
+                    : " (got {$len} bytes, expected " . self::AES_KEY_LENGTH . ')';
+                throw new Exception('Invalid AES key length after decryption' . $hint);
             }
 
             // Decrypt content using AES-256-CBC

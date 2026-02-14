@@ -58,7 +58,7 @@
                     </div>
                     @elseif($isLooser)
                     <div class="mb-4 rounded-lg border-l-4 border-red-400 bg-red-50 p-4 dark:bg-red-900/20">
-                        <p class="text-sm text-red-700 dark:text-red-300">{{ translate('loser') }}</p>
+                        <p class="text-sm text-red-700 dark:text-red-300">{{ translate('notification_bid_loose_title') }} ({{ translate('loser') }})</p>
                     </div>
                     @endif
 

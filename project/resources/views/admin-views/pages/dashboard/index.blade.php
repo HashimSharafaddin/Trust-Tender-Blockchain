@@ -213,9 +213,6 @@
                       <li class="py-6 text-center text-sm text-gray-500 dark:text-gray-400">{{ translate('no_data') }}</li>
                       @endforelse
                   </ul>
-                  <p class="mt-4 text-xs text-gray-500 dark:text-gray-400 {{ $textAlign }}">
-                      {{ translate('note') }}: {{ translate('won_projects_based_on_bids') ?? 'Won projects count is based on bids with status = 1.' }}
-                  </p>
               </div>
 
 

@@ -65,10 +65,13 @@ class RegisterController extends Controller{
         }
         $validated = $request->validate($rules);
 
-        // Generate wallet before creating the client (non-EVM, for app use)
+        // Generate wallet before creating the client (non-EVM, for app use - used to encrypt/decrypt bid files)
         $wallet = $this->cryptoService->createWallet();
+        if (empty($wallet['private_key']) || empty($wallet['public_key'])) {
+            throw new \RuntimeException('Failed to generate encryption keys. Please try again.');
+        }
 
-        // Encrypt RSA private key for secure storage (used to decrypt bid files)
+        // Encrypt RSA private key for secure storage (used to decrypt bid files after project opening)
         $encryptedPrivateKey = Crypt::encryptString($wallet['private_key']);
 
         // EVM address from Connect Wallet (client-side); no server-side private key stored

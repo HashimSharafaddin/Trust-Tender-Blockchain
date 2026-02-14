@@ -2,7 +2,7 @@
 
 @section('content')
     <x-common.page-breadcrumb :pageTitle="translate('create_bid')" />
-    
+
     <div class="space-y-6">
         <!-- Project Info Card -->
         <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
@@ -31,11 +31,12 @@
                 'msgPleaseSubmitWithoutFile' => translate('please_submit_bid_without_file_or_contact_client'),
                 'msgPleaseFixErrors' => translate('please_fix_errors'),
                 'msgErrorOccurred' => translate('error_occurred'),
-                'msgPleaseSignInWallet' => translate('please_sign_in_wallet'),
+                'msgPleaseSignInWallet' => translate('please_sign_in_wallet_to_proceed'),
                 'msgSavingBid' => translate('saving_bid'),
                 'msgPreparingBid' => translate('preparing_bid'),
                 'msgPleaseWait' => translate('please_wait_do_not_close'),
-                'msgPleaseSignDesc' => translate('please_sign_in_wallet_desc'),
+                'msgPleaseSignDesc' => translate('please_sign_in_wallet_desc_bid'),
+                'msgWalletNotLoaded' => translate('wallet_service_not_loaded'),
                 'contractErrors' => [
                     '0xc1e29b85' => translate('error_amount_out_of_range'),
                     '0x5a9dd0b3' => translate('error_already_bid'),
@@ -54,7 +55,7 @@
              x-data="createBidForm()"
              x-init="init()">
             <!-- Progress Overlay: preparing → please sign → saving -->
-            <div x-show="isPreparing || awaitingSigning || isSubmitting" 
+            <div x-show="isPreparing || awaitingSigning || isSubmitting"
                  x-cloak
                  class="fixed inset-0 z-[999999] flex items-center justify-center bg-black/50 backdrop-blur-sm">
                 <div class="rounded-2xl border border-gray-200 bg-white p-8 dark:border-gray-800 dark:bg-gray-900 max-w-md w-full mx-4">
@@ -120,24 +121,24 @@
             </div>
 
             <h3 class="mb-6 text-lg font-semibold text-gray-800 dark:text-white/90">{{ translate('bid_details') }}</h3>
-            
+
             <form method="POST" action="{{ route('contractor.bids.store') }}" enctype="multipart/form-data"
                 data-conditions='@json($conditions ?? [])'
                 @submit="submitForm($event)">
                 @csrf
                 <input type="hidden" name="project_id" value="{{ $project->id }}">
                 <input type="hidden" name="conditions" :value="JSON.stringify(conditionsData.map(cond => ({name: cond.name, value: cond.field_type === 'dropdown_multi_select' ? cond.value : cond.value, description: cond.description})))">
-                
+
                 <div class="space-y-5">
                     <!-- Bid Details -->
                     <div>
                         <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                             {{ translate('bid_details') }}<span class="text-error-500">*</span>
                         </label>
-                        <textarea 
-                            id="details" 
-                            name="details" 
-                            rows="8" 
+                        <textarea
+                            id="details"
+                            name="details"
+                            rows="8"
                             placeholder="{{ translate('enter_bid_details') }}"
                             class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30 @error('details') border-error-500 @enderror"
                             required>{{ old('details') }}</textarea>
@@ -159,11 +160,11 @@
                             {{ translate('allowed_range') }}: <span class="font-semibold text-brand-500">{{ number_format($project->min_amount) }}</span> - <span class="font-semibold text-brand-500">{{ number_format($project->max_amount) }}</span>
                         </p>
                         @endif
-                        <input type="number" 
-                            id="amount" 
-                            name="amount" 
-                            value="{{ old('amount') }}" 
-                            step="1" 
+                        <input type="number"
+                            id="amount"
+                            name="amount"
+                            value="{{ old('amount') }}"
+                            step="1"
                             min="{{ $project->min_amount ?? 1 }}"
                             max="{{ $project->max_amount ?? '' }}"
                             placeholder="{{ translate('enter_amount') }}"
@@ -178,7 +179,7 @@
                         <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                             {{ translate('conditions') }}<span class="text-error-500">*</span>
                         </label>
-                        
+
                         <!-- Conditions List -->
                         <div class="space-y-4">
                             <template x-for="(condition, index) in conditionsData" :key="index">
@@ -187,17 +188,17 @@
                                         <h4 class="font-medium text-gray-800 dark:text-white/90" x-text="condition.display_name || condition.name"></h4>
                                         <p class="text-xs text-gray-500 dark:text-gray-400" x-text="condition.display_hint || condition.field_hint"></p>
                                     </div>
-                                    
+
                                     <div class="flex gap-3 items-start">
                                         <!-- Condition Value Field -->
                                         <div class="flex-1">
                                             <label class="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-400">
                                                 {{ translate('condition_value') }}<span class="text-error-500">*</span>
                                             </label>
-                                            
+
                                             <!-- Input Field -->
                                             <template x-if="condition.field_type === 'input'">
-                                                <input 
+                                                <input
                                                     :type="getInputType(condition.data_type)"
                                                     :step="getInputStep(condition.data_type)"
                                                     x-model="condition.value"
@@ -205,7 +206,7 @@
                                                     class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 h-10 w-full rounded-lg border border-gray-300 bg-transparent px-3 py-2 text-sm text-gray-800 placeholder:text-gray-400 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-white/30"
                                                     required />
                                             </template>
-                                            
+
                                             <!-- Dropdown Field -->
                                             <template x-if="condition.field_type === 'dropdown'">
                                                 <select x-model="condition.value"
@@ -217,7 +218,7 @@
                                                     </template>
                                                 </select>
                                             </template>
-                                            
+
                                             <!-- Multi-Select Dropdown Field -->
                                             <template x-if="condition.field_type === 'dropdown_multi_select'">
                                                 <div class="relative" @click.away="condition.multiSelectOpen = false">
@@ -241,7 +242,7 @@
                                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
                                                         </svg>
                                                     </div>
-                                                    <div x-show="condition.multiSelectOpen" 
+                                                    <div x-show="condition.multiSelectOpen"
                                                         x-cloak
                                                         class="absolute z-50 mt-1 w-full overflow-hidden rounded-lg border border-gray-200 bg-white dark:border-gray-700 dark:bg-gray-900"
                                                         style="max-height: 12rem">
@@ -250,7 +251,7 @@
                                                                 <div @click.stop="condition.value.includes(option.name) ? condition.value = condition.value.filter(v => v !== option.name) : condition.value.push(option.name)"
                                                                     class="cursor-pointer border-b border-gray-200 px-3 py-2 text-sm transition hover:bg-gray-50 dark:border-gray-800 dark:hover:bg-gray-800">
                                                                     <div class="flex items-center gap-2">
-                                                                        <input type="checkbox" 
+                                                                        <input type="checkbox"
                                                                             :checked="condition.value.includes(option.name)"
                                                                             @change.stop
                                                                             class="rounded border-gray-300 text-brand-600 focus:ring-brand-500 dark:border-gray-600 dark:bg-gray-700" />
@@ -263,7 +264,7 @@
                                                 </div>
                                             </template>
                                         </div>
-                                        
+
                                         <!-- Condition Description Field -->
                                         <div class="flex-1">
                                             <label class="mb-1.5 block text-xs font-medium text-gray-700 dark:text-gray-400">
@@ -289,7 +290,7 @@
                         <label class="mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400">
                             {{ translate('bid_file') }} ({{ translate('optional') }})
                         </label>
-                        
+
                         @if(!($clientHasPublicKey ?? true))
                             <!-- Warning when client doesn't have public key -->
                             <div class="mb-3 rounded-lg border border-yellow-400 bg-yellow-50 p-4 dark:border-yellow-500/30 dark:bg-yellow-500/15">
@@ -308,11 +309,11 @@
                                 </div>
                             </div>
                         @endif
-                        
-                        <input 
-                            type="file" 
-                            id="bid_file" 
-                            name="bid_file" 
+
+                        <input
+                            type="file"
+                            id="bid_file"
+                            name="bid_file"
                             accept=".pdf,.doc,.docx"
                             @if(!($clientHasPublicKey ?? true)) disabled @endif
                             class="dark:bg-dark-900 shadow-theme-xs focus:border-brand-300 focus:ring-brand-500/10 dark:focus:border-brand-800 w-full rounded-lg border border-gray-300 bg-transparent px-4 py-2.5 text-sm text-gray-800 focus:ring-3 focus:outline-hidden dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 @error('bid_file') border-error-500 @enderror @if(!($clientHasPublicKey ?? true)) opacity-50 cursor-not-allowed @endif" />
@@ -457,7 +458,7 @@ document.addEventListener('alpine:init', () => {
                                     this.awaitingSigning = true;
                                     const Web3 = window.Web3Service;
                                     if (!Web3 || typeof Web3.submitBid !== 'function') {
-                                        alert('Please sign in to your wallet (MetaMask) to proceed.');
+                                        alert(fallback(c.msgWalletNotLoaded) || 'Wallet service not loaded. Please refresh the page and ensure MetaMask is installed.');
                                         this.awaitingSigning = false;
                                         return;
                                     }
@@ -494,7 +495,7 @@ document.addEventListener('alpine:init', () => {
                                     } catch (txErr) {
                                         let errMsg = c.msgErrorOccurred;
                                         if (txErr) {
-                                            const errStr = txErr.message || txErr.reason || txErr.errorMessage || '';
+                                            const errStr = (txErr.message || txErr.reason || txErr.errorMessage || String(txErr)).trim();
                                             if (c.contractErrors) {
                                                 for (const [selector, msg] of Object.entries(c.contractErrors)) {
                                                     if (errStr.includes(selector)) {
@@ -504,10 +505,14 @@ document.addEventListener('alpine:init', () => {
                                                 }
                                             }
                                             if (errMsg === c.msgErrorOccurred && errStr) {
-                                                if (errStr.includes('user rejected') || errStr.includes('User denied')) {
+                                                if (errStr.toLowerCase().includes('user rejected') || errStr.toLowerCase().includes('user denied') || errStr.toLowerCase().includes('rejected')) {
                                                     errMsg = '{{ translate("transaction_rejected_by_user") }}';
-                                                } else if (errStr.includes('insufficient funds')) {
+                                                } else if (errStr.toLowerCase().includes('insufficient funds') || errStr.toLowerCase().includes('insufficient balance')) {
                                                     errMsg = '{{ translate("insufficient_funds") }}';
+                                                } else if (errStr.toLowerCase().includes('wrong network') || errStr.toLowerCase().includes('switch') || errStr.toLowerCase().includes('network')) {
+                                                    errMsg = errStr;
+                                                } else if (errStr.length > 0 && errStr.length < 200) {
+                                                    errMsg = errStr;
                                                 }
                                             }
                                         }

@@ -958,8 +958,13 @@ class ProjectController extends Controller
             return redirect()->back()->with('error', translate('bid_file_not_available_yet'));
         }
 
+        // If decrypted file path is null, attempt on-demand decryption (fallback when initial decrypt failed or was skipped)
         if (!$bid->decrypted_file_path || !Storage::disk('public')->exists($bid->decrypted_file_path)) {
-            return redirect()->back()->with('error', translate('file_not_found'));
+            $decrypted = app(BidFileService::class)->decryptSingleBid($bid);
+            if (!$decrypted) {
+                return redirect()->back()->with('error', translate('file_not_found'));
+            }
+            $bid->refresh();
         }
 
         $filename = 'bid_' . $bid->bid_code . '.' . ($bid->file_extension ?: 'bin');
@@ -1701,6 +1706,7 @@ class ProjectController extends Controller
         }
 
         // Decrypt bid files and save to storage (after project opened)
+        $project = $project->fresh(['client']);
         app(BidFileService::class)->decryptBidFilesForProject($project);
 
         // Notify admin when client opens project

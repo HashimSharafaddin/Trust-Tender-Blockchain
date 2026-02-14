@@ -139,7 +139,7 @@
 
 
     {{-- Nearest deadlines && in technical evaluation projects --}}
-    <div class="col-span-12 space-y-6 xl:col-span-8">
+    <div class="col-span-12 space-y-6 xl:col-span-6">
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
 
             {{-- Ready to open projects --}}
@@ -202,7 +202,7 @@
 
 
     {{-- Latest projects  bids && Completed projects--}}
-    <div class="col-span-12 space-y-6 xl:col-span-8">
+    <div class="col-span-12 space-y-6 xl:col-span-6">
 
         <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-6">
 

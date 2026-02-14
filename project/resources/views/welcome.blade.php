@@ -11,7 +11,7 @@
 
     <!-- Theme Store -->
     <script>
-        document.addEventListener('alpine:init', () => {
+            document.addEventListener('alpine:init', () => {
             Alpine.store('theme', {
                 init() {
                     const savedTheme = localStorage.getItem('theme');

@@ -98,7 +98,7 @@
 
         <!-- Projects Section -->
         <div class="rounded-lg bg-white p-6 shadow-sm dark:bg-gray-800">
-            <h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">{{ translate('projects') }}</h2>
+            <h2 class="mb-4 text-lg font-semibold text-gray-900 dark:text-white">{{ translate('bids') }}</h2>
             @if($projects->count() > 0)
                 <div class="overflow-x-auto">
                     <table class="w-full">
@@ -109,8 +109,8 @@
                                 <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('major') }}</th>
                                 <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('category') }}</th>
                                 <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('deadline') }}</th>
-                                <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('amount') }}</th>
-                                <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('status') }}</th>
+<!--                                <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('amount') }}</th>-->
+<!--                                <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('status') }}</th>-->
                                 <th class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm font-semibold text-gray-700 dark:text-gray-300">{{ translate('actions') }}</th>
                             </tr>
                         </thead>
@@ -132,20 +132,18 @@
                                             @endif
                                         </div>
                                     </td>
-                                    <td class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }} text-sm text-gray-600 dark:text-gray-400">
-                                        {{ $contractorBid && $contractorBid->amount ? number_format($contractorBid->amount, 2) : 'N/A' }}
-                                    </td>
-                                    <td class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }}">
-                                        @if($project->status == 1)
-                                            <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">
-                                                {{ translate(project->status) }}
-                                            </span>
-                                        @else
-                                            <span class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800 dark:bg-red-900 dark:text-red-200">
-                                                {{ translate('inactive') }}
-                                            </span>
-                                        @endif
-                                    </td>
+
+<!--                                    <td class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }}">-->
+<!--                                        @if($project->status == 1)-->
+<!--                                            <span class="inline-flex items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-200">-->
+<!--                                                {{ $project->status_label }}-->
+<!--                                            </span>-->
+<!--                                        @else-->
+<!--                                            <span class="inline-flex items-center rounded-full bg-red-100 px-2.5 py-0.5 text-xs font-medium text-red-800 dark:bg-red-900 dark:text-red-200">-->
+<!--                                                {{ translate('inactive') }}-->
+<!--                                            </span>-->
+<!--                                        @endif-->
+<!--                                    </td>-->
                                     <td class="px-4 py-3 {{ $isRTL ? 'text-right' : 'text-left' }}">
                                         <a href="{{ route('admin.projects.show', $project->id) }}"
                                            class="text-brand-500 hover:text-brand-600 dark:text-brand-400 text-sm font-medium">

@@ -192,59 +192,62 @@
         </div>
         @endif
 
-        <!-- Bids List Card -->
+        <!-- Bids List Card (same behaviour as client: count only when not opened, full list when opened) -->
         <div class="rounded-2xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-white/[0.03]">
             <h3 class="mb-4 text-lg font-semibold text-gray-800 dark:text-white/90">{{ translate('bids') }} ({{ $bids->count() }})</h3>
 
-            @if($bids->count() > 0)
-                <div class="space-y-3">
-                    @foreach($bids as $bid)
-                    <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800">
-                        <div class="flex items-start justify-between">
-                            <div class="flex-1">
-                                <div class="mb-2">
-                                    <p class="text-sm font-medium text-gray-800 dark:text-white/90">
-                                        {{ $bid->contractor->company_name ?? $bid->contractor->person_name ?? 'N/A' }}
-                                    </p>
-                                    <p class="text-xs text-gray-500 dark:text-gray-400">
-                                        {{ translate('submitted_on') }}: {{ $bid->created_at->format('Y-m-d H:i') }}
-                                    </p>
-
-                                </div>
-
-
-
-                                @if($bid->technical_status != 0  && $project->status == \App\Models\Project::STATUS_COMPLETED)
-                                <div >
-                                    @if($bid->technical_status != \App\Models\Bid::TECHNICAL_STATUS_PENDING)
-                                    <a href="{{ route('admin.projects.bids.details', $bid->id) }}"
-                                       class="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600">
-                                        {{ translate('showing') }}
-                                    </a>
+            @if($project->status != \App\Models\Project::STATUS_COMPLETED)
+                <!-- Project not opened: show count only -->
+                <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800">
+                    <p class="text-sm text-gray-700 dark:text-gray-300">
+                        {{ translate('total_bids') }}: <span class="font-semibold">{{ $bids->count() }}</span>
+                    </p>
+                    <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                        {{ translate('bid_details_will_be_available_after_opening') }}
+                    </p>
+                </div>
+            @else
+                <!-- Project opened: show full bids list with status and technical status -->
+                @if($bids->count() > 0)
+                    <div class="space-y-3">
+                        @foreach($bids as $bid)
+                        <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800">
+                            <div class="flex items-start justify-between">
+                                <div class="flex-1">
+                                    <div class="mb-2">
+                                        <p class="text-sm font-medium text-gray-800 dark:text-white/90">
+                                            {{ $bid->contractor->company_name ?? $bid->contractor->person_name ?? 'N/A' }}
+                                        </p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                                            {{ translate('submitted_on') }}: {{ $bid->created_at->format('Y-m-d H:i') }}
+                                        </p>
+                                    </div>
+                                    @if($bid->technical_status != 0)
+                                    <div>
+                                        @if($bid->technical_status != \App\Models\Bid::TECHNICAL_STATUS_PENDING)
+                                        <a href="{{ route('admin.projects.bids.details', $bid->id) }}"
+                                           class="inline-flex items-center justify-center rounded-lg bg-brand-500 px-4 py-2 text-sm font-medium text-white shadow-theme-xs transition hover:bg-brand-600">
+                                            {{ translate('showing') }}
+                                        </a>
+                                        @endif
+                                    </div>
                                     @endif
                                 </div>
-                                @endif
-
-                            </div>
-
-
-                            <div class="ml-4">
-                                <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
-                                        <?php if($bid->technical_status === \App\Models\Bid::TECHNICAL_STATUS_PENDING): ?>
+                                <div class="ml-4">
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
+                                        @if($bid->technical_status === \App\Models\Bid::TECHNICAL_STATUS_PENDING)
                                             bg-yellow-100 text-yellow-800 dark:bg-yellow-500/15 dark:text-yellow-500
-                                        <?php elseif($bid->technical_status === \App\Models\Bid::TECHNICAL_STATUS_MATCHED): ?>
+                                        @elseif($bid->technical_status === \App\Models\Bid::TECHNICAL_STATUS_MATCHED)
                                             bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-500
-                                        <?php else: ?>
+                                        @elseif($bid->technical_status === \App\Models\Bid::TECHNICAL_STATUS_NOT_MATCHED)
                                             bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-500
-                                        <?php endif; ?>">
-                                        <?php echo e($bid->technical_status_label); ?>
-
-                                </span>
-                            </div>
-
-
-                            @if($project->status == \App\Models\Project::STATUS_COMPLETED)
-                            <div class="ml-4 flex flex-col gap-2 items-end">
+                                        @else
+                                            bg-gray-100 text-gray-800 dark:bg-gray-500/15 dark:text-gray-500
+                                        @endif">
+                                        {{ $bid->technical_status_label }}
+                                    </span>
+                                </div>
+                                <div class="ml-4 flex flex-col gap-2 items-end">
                                     <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium
                                         @if($bid->status == 1)
                                             bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-800
@@ -253,25 +256,22 @@
                                         @endif">
                                         {{ $bid->status == 1 ? translate('winner') : translate('loser') }}
                                     </span>
-                                    @if($bid->decrypted_file_path)
+                                    @if($bid->encrypted_file_path)
                                     <a href="{{ route('admin.projects.bids.download', $bid->id) }}"
                                        class="flex items-center justify-center rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-brand-600">
                                         {{ translate('download') }} {{ translate('bid_file') }}
                                     </a>
                                     @endif
+                                </div>
                             </div>
-                            @endif
-
-
                         </div>
+                        @endforeach
                     </div>
-                    @endforeach
-                </div>
-            @else
-                <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800">
-                    <p class="text-sm text-gray-500 dark:text-gray-400">{{ translate('no_bids_received') }}</p>
-                </div>
-
+                @else
+                    <div class="rounded-lg border border-gray-200 bg-gray-50 p-4 dark:border-gray-700 dark:bg-gray-800">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">{{ translate('no_bids_received') }}</p>
+                    </div>
+                @endif
             @endif
         </div>
     </div>
