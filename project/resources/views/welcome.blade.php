@@ -279,7 +279,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="relative bg-gradient-to-br from-brand-50 via-blue-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-16 sm:py-20 md:py-28 lg:py-36 overflow-hidden">
+    <section id="home" class="relative bg-gradient-to-br from-brand-50 via-brand-50 to-brand-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-16 sm:py-20 md:py-28 lg:py-36 overflow-hidden">
         <!-- Background Pattern -->
         <div class="absolute inset-0 opacity-10">
             <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, currentColor 1px, transparent 0); background-size: 40px 40px;"></div>
@@ -316,7 +316,7 @@
             <div class="mt-7 sm:mt-16 md:mt-20 lg:mt-24 delay-300 animate-fade-in-up">
                 <div class="max-w-5xl mx-auto px-4 " >
                     <div class="relative">
-                        <div class="absolute inset-0 bg-gradient-to-r from-brand-400 to-purple-400 rounded-3xl blur-3xl opacity-20"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-400 to-brand-500 rounded-3xl blur-3xl opacity-20"></div>
                         <div class="relative bg-white dark:bg-gray-800 rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl">
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
                                 <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-brand-50 to-brand-100 dark:from-gray-700 dark:to-gray-800 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-brand-200 dark:border-gray-600">
@@ -337,8 +337,8 @@
                                     <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3">{{ translate('fast') }}</h3>
                                     <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ translate('fast_description') }}</p>
                                 </div>
-                                <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-gray-700 dark:to-gray-800 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-purple-200 dark:border-gray-600">
-                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-purple-100 dark:ring-purple-900/30">
+                                <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-brand-50 to-brand-100 dark:from-gray-700 dark:to-gray-800 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-brand-200 dark:border-gray-600">
+                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-brand-100 dark:ring-brand-900/30">
                                         <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                                         </svg>
@@ -399,7 +399,7 @@
 
                 <!-- Feature 3: Anonymous Bidding -->
                 <div class="group bg-gray-50 dark:bg-gray-800 rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-300 border border-gray-200 dark:border-gray-700">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-purple-100 dark:ring-purple-900/30">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-brand-100 dark:ring-brand-900/30">
                         <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
@@ -605,7 +605,7 @@
                     </div>
                 </div>
                 <div class="animate-slide-in-right mt-7">
-                    <div class="bg-gradient-to-br from-brand-500 via-brand-600 to-purple-600 rounded-3xl p-8 md:p-12 text-white shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                    <div class="bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 rounded-3xl p-8 md:p-12 text-white shadow-2xl transform hover:scale-105 transition-transform duration-300">
                         <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
                             {{ translate('platform_statistics') }}
                         </h3>
@@ -633,7 +633,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="mt-7 py-16 sm:py-20 md:py-24 lg:py-28 bg-gradient-to-r from-brand-500 via-brand-600 to-purple-600 relative overflow-hidden">
+    <section class="mt-7 py-16 sm:py-20 md:py-24 lg:py-28 bg-gradient-to-r from-brand-500 via-brand-600 to-brand-700 relative overflow-hidden">
         <div class="absolute inset-0 opacity-20">
             <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
         </div>
