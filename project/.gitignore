@@ -91,3 +91,5 @@ Thumbs.db
 *.swp
 *.swo
 *~
+/TECHNICAL_DOCUMENTATION_AR.md
+/TECHNICAL_DOCUMENTATION.md
