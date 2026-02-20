@@ -53,7 +53,7 @@
                                 <td class="px-4 py-3 {{ $textAlign }} text-sm text-gray-900 dark:text-white">
                                     {{ $admin->name }}
                                     @if($admin->super_admin)
-                                        <span class="{{ $isRTL ? 'mr-2' : 'ml-2' }} inline-flex items-center rounded-full bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-800 dark:bg-purple-900 dark:text-purple-200">
+                                        <span class="{{ $isRTL ? 'mr-2' : 'ml-2' }} inline-flex items-center rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-800 dark:bg-brand-900 dark:text-brand-200">
                                             {{ translate('super_admin') }}
                                         </span>
                                     @endif

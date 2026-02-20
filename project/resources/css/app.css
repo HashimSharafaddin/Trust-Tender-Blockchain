@@ -47,18 +47,19 @@
   --color-white: #ffffff;
   --color-black: #101828;
 
-  --color-brand-25: #f2f7ff;
-  --color-brand-50: #ecf3ff;
-  --color-brand-100: #dde9ff;
-  --color-brand-200: #c2d6ff;
-  --color-brand-300: #9cb9ff;
-  --color-brand-400: #7592ff;
-  --color-brand-500: #465fff;
-  --color-brand-600: #3641f5;
-  --color-brand-700: #2a31d8;
-  --color-brand-800: #252dae;
-  --color-brand-900: #262e89;
-  --color-brand-950: #161950;
+  /* Trust Tender Brand (teal/blue) — aligned to the logo */
+  --color-brand-25: #f3fbfd;
+  --color-brand-50: #e7f6fa;
+  --color-brand-100: #cfeef5;
+  --color-brand-200: #a6dfeb;
+  --color-brand-300: #72c7db;
+  --color-brand-400: #3aa9c4;
+  --color-brand-500: #1e879f;
+  --color-brand-600: #166d82;
+  --color-brand-700: #105667;
+  --color-brand-800: #0c4150;
+  --color-brand-900: #092f3a;
+  --color-brand-950: #041c23;
 
   --color-blue-light-25: #f5fbff;
   --color-blue-light-50: #f0f9ff;
@@ -141,7 +142,7 @@
 
   --color-theme-pink-500: #ee46bc;
 
-  --color-theme-purple-500: #7a5af8;
+  --color-theme-purple-500: var(--color-brand-500);
 
   --shadow-theme-md: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
   --shadow-theme-lg: 0px 12px 16px -4px rgba(16, 24, 40, 0.08),
@@ -189,8 +190,111 @@
     cursor: pointer;
   }
   body {
-    @apply relative font-normal font-outfit z-1 bg-gray-50;
+    @apply relative font-normal font-outfit z-1 bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100;
   }
+}
+
+/* Shared shell surfaces for dashboard pages */
+.app-shell-bg {
+  @apply bg-gradient-to-br from-brand-25 via-white to-brand-50 dark:from-gray-950 dark:via-gray-900 dark:to-[#071823];
+}
+
+.app-sidebar-shell {
+  @apply bg-white/90 backdrop-blur-sm border-gray-200/70 dark:bg-gray-900/75 dark:border-white/10;
+}
+
+.app-header-shell {
+  @apply bg-white/85 backdrop-blur-sm border-gray-200/70 dark:bg-gray-900/70 dark:border-white/10;
+}
+
+.app-main-panel {
+  @apply rounded-2xl border border-gray-200/70 bg-white/75 p-4 shadow-sm md:p-6 dark:border-white/10 dark:bg-white/5;
+}
+
+/* Shared dashboard card styling (admin/client/contractor) */
+.dashboard-theme .rounded-2xl.border.border-gray-200,
+.dashboard-theme .rounded-2xl.border.border-gray-200.bg-gray-100,
+.dashboard-theme .shadow-default.rounded-2xl.bg-white {
+  @apply border-brand-100/70 shadow-sm dark:border-white/10;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(231, 246, 250, 0.65) 100%);
+}
+
+.dark .dashboard-theme .rounded-2xl.border.border-gray-200,
+.dark .dashboard-theme .rounded-2xl.border.border-gray-200.bg-gray-100,
+.dark .dashboard-theme .shadow-default.rounded-2xl.bg-white {
+  background: linear-gradient(145deg, rgba(18, 33, 53, 0.92) 0%, rgba(12, 26, 45, 0.92) 100%);
+}
+
+.dashboard-theme .rounded-xl.bg-gray-100 {
+  @apply border border-brand-100/60 shadow-sm dark:border-white/8;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(239, 248, 251, 0.78) 100%);
+}
+
+.dark .dashboard-theme .rounded-xl.bg-gray-100 {
+  background: linear-gradient(145deg, rgba(22, 36, 56, 0.88) 0%, rgba(16, 31, 50, 0.88) 100%);
+}
+
+.dashboard-theme .h-7.w-px.bg-gray-200 {
+  @apply bg-brand-200/75 dark:bg-white/15;
+}
+
+.dashboard-theme h3.text-base,
+.dashboard-theme h3.text-lg {
+  @apply text-gray-900 dark:text-white;
+}
+
+.dashboard-theme a.text-xs.font-medium.text-gray-600 {
+  @apply text-brand-700 hover:text-brand-800 dark:text-brand-300 dark:hover:text-brand-200;
+}
+
+/* Shared auth styling across login/register pages */
+.auth-shell {
+  @apply bg-gradient-to-br from-brand-25 via-white to-brand-50 dark:from-gray-950 dark:via-gray-900 dark:to-[#061724];
+}
+
+.auth-form-pane {
+  @apply text-gray-900 dark:text-white;
+}
+
+.auth-form-pane .auth-form-card {
+  @apply rounded-2xl border border-gray-200/70 bg-white/75 p-6 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-white/5;
+}
+
+.auth-form-pane input[type='email'],
+.auth-form-pane input[type='password'],
+.auth-form-pane input[type='text'],
+.auth-form-pane input[type='file'],
+.auth-form-pane textarea {
+  @apply border-gray-300 bg-gray-50/90 text-gray-900 placeholder:text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-white/90 dark:placeholder:text-white/35;
+}
+
+.auth-form-pane input:focus,
+.auth-form-pane textarea:focus {
+  @apply border-brand-400 ring-brand-500/15;
+}
+
+.auth-brand-pane {
+  @apply relative overflow-hidden bg-gradient-to-br from-brand-900 via-[#0b2540] to-[#081a2f] dark:from-[#0a1d33] dark:via-[#12314f] dark:to-[#09182b];
+  background-image:
+    radial-gradient(circle at 50% 35%, rgba(58, 169, 196, 0.2), transparent 45%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
+}
+
+.auth-brand-pane .auth-brand-subtitle {
+  @apply mt-6 rounded-full border border-gray-300/80 bg-white/75 px-6 py-2.5 text-base font-semibold tracking-wide text-gray-800 shadow-sm backdrop-blur-sm dark:border-white/25 dark:bg-white/10 dark:text-white/95;
+}
+
+.auth-theme-toggle {
+  @apply bg-brand-500/95 hover:bg-brand-600 ring-2 ring-white/70 shadow-xl;
+}
+
+.auth-secondary-btn {
+  @apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-100 dark:border-white/15 dark:bg-white/5 dark:text-white/80 dark:hover:bg-white/10;
+}
+
+.auth-brand-logo {
+  @apply drop-shadow-2xl;
+  filter: brightness(1.18) contrast(1.08) saturate(1.05);
 }
 
 @utility menu-item {
@@ -537,13 +641,13 @@ span.flatpickr-weekday,
 .flatpickr-day.selected.nextMonthDay,
 .flatpickr-day.startRange.nextMonthDay,
 .flatpickr-day.endRange.nextMonthDay {
-  background: #465fff;
+  background: var(--color-brand-500);
   @apply !border-brand-500 !bg-brand-500 hover:!border-brand-500 hover:!bg-brand-500;
 }
 .flatpickr-day.selected.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.startRange.startRange + .endRange:not(:nth-child(7n + 1)),
 .flatpickr-day.endRange.startRange + .endRange:not(:nth-child(7n + 1)) {
-  box-shadow: -10px 0 0 #465fff;
+  box-shadow: -10px 0 0 var(--color-brand-500);
 }
 
 .flatpickr-months .flatpickr-prev-month svg,

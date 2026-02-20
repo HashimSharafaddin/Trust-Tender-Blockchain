@@ -135,7 +135,7 @@
                                 <?php elseif($project->status === \App\Models\Project::STATUS_TECHNICAL_EVALUATION): ?>
                                     bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-500
                                 <?php elseif($project->status === \App\Models\Project::STATUS_READY_FOR_OPENING): ?>
-                                    bg-purple-50 text-purple-600 dark:bg-purple-500/15 dark:text-purple-500
+                                bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400
                                 <?php else: ?>
                                     bg-gray-50 text-gray-600 dark:bg-gray-500/15 dark:text-gray-500
                                 <?php endif; ?>">

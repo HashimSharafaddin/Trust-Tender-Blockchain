@@ -103,7 +103,7 @@
                         @elseif($project->status === \App\Models\Project::STATUS_TECHNICAL_EVALUATION)
                             bg-blue-100 text-blue-800 dark:bg-blue-500/15 dark:text-blue-500
                         @elseif($project->status === \App\Models\Project::STATUS_READY_FOR_OPENING)
-                            bg-purple-100 text-purple-800 dark:bg-purple-500/15 dark:text-purple-500
+                                bg-brand-100 text-brand-800 dark:bg-brand-500/15 dark:text-brand-400
                         @else
                             bg-gray-100 text-gray-800 dark:bg-gray-500/15 dark:text-gray-500
                         @endif">
@@ -270,4 +270,3 @@
         @endif
     </div>
 @endsection
-

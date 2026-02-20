@@ -100,7 +100,7 @@
 
 </head>
 
-<body
+<body class="app-shell-bg"
     x-data="{ 'loaded': true}"
     x-init="$store.sidebar.isExpanded = window.innerWidth >= 1280;
     const checkMobile = () => {
@@ -142,7 +142,7 @@
         <!-- app header start -->
             @include('layouts.app-header')
             <!-- app header end -->
-            <div class="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">
+            <div class="app-main-panel mx-auto max-w-(--breakpoint-2xl)">
                 @yield('content')
             </div>
         </div>

@@ -33,7 +33,7 @@
 
   @auth('client')
     @if(auth('client')->user()->verification_status == 1)
-<div class="grid grid-cols-12 gap-4 md:gap-6">
+<div class="dashboard-theme grid grid-cols-12 gap-4 md:gap-6">
 
     {{-- Projects widget --}}
     <div class="col-span-12 xl:col-span-5">
@@ -159,7 +159,7 @@
                         </div>
 
                         <div class="ml-4 shrink-0 {{ $isRTL ? 'ml-0 mr-4' : '' }}">
-                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-50 text-purple-600 dark:bg-purple-500/15 dark:text-purple-500">
+                          <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
                             {{ translate('ready_for_opening') }}
                         </span>
                         </div>
@@ -358,4 +358,3 @@
     @endif
   @endauth
 @endsection
-

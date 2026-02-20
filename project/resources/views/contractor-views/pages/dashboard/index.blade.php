@@ -33,7 +33,7 @@
 
 @auth('contractor')
 @if(auth('contractor')->user()->verification_status == 1)
-<div class="grid grid-cols-12 gap-4 md:gap-6">
+<div class="dashboard-theme grid grid-cols-12 gap-4 md:gap-6">
 
 
     {{-- Bids widget --}}
@@ -281,4 +281,3 @@
 @endif
 @endauth
 @endsection
-
