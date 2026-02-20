@@ -6,7 +6,7 @@
     $textAlign = $isRTL ? 'text-right' : 'text-left';
   @endphp
 
-  <div class="grid grid-cols-12 gap-4 md:gap-6">
+  <div class="dashboard-theme grid grid-cols-12 gap-4 md:gap-6">
 
       {{-- Clients & Contractors --}}
       <div class="col-span-12 space-y-6 xl:col-span-7">
@@ -432,7 +432,7 @@
         min: 0,
         forceNiceScale: true
       },
-      colors: ['#6366F1'],
+      colors: ['#1e879f'],
       tooltip: { theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light' },
     };
 
@@ -441,7 +441,6 @@
   });
 </script>
 @endpush
-
 
 
 

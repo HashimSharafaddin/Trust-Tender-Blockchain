@@ -15,7 +15,7 @@
 @endphp
 
 <aside id="sidebar"
-    class="fixed flex flex-col mt-0 top-0 px-5 {{ $sidebarPosition }} bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-[999999] {{ $sidebarBorder }} border-gray-200"
+    class="app-sidebar-shell fixed flex flex-col mt-0 top-0 px-5 {{ $sidebarPosition }} text-gray-900 h-screen transition-all duration-300 ease-in-out z-[999999] {{ $sidebarBorder }}"
     x-data="{
         openSubmenus: {},
         init() {
@@ -227,4 +227,3 @@
 <!-- Mobile Overlay -->
 <div x-show="$store.sidebar.isMobileOpen" @click="$store.sidebar.setMobileOpen(false)"
     class="fixed z-50 h-screen w-full bg-gray-900/50"></div>
-

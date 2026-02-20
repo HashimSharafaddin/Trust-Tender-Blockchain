@@ -304,47 +304,47 @@
                         <svg class="w-5 h-5 text-white dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                         </svg>
-                    </a>
-                    <a href="#features"
-                       class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white dark:bg-gray-800 text-brand-500 border-2 border-brand-500 rounded-xl font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
-                        {{ translate('learn_more') }}
-                    </a>
-                </div>
-            </div>
+                     </a>
+                     <a href="#features"
+                       class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white text-brand-700 border-2 border-brand-500 rounded-xl font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:bg-brand-50 hover:text-brand-800 dark:bg-white/5 dark:text-white/80 dark:border-white/15 dark:hover:bg-white/10">
+                         {{ translate('learn_more') }}
+                     </a>
+                 </div>
+             </div>
 
             <!-- Hero Feature Highlights -->
             <div class="mt-7 sm:mt-16 md:mt-20 lg:mt-24 delay-300 animate-fade-in-up">
                 <div class="max-w-5xl mx-auto px-4 " >
                     <div class="relative">
-                        <div class="absolute inset-0 bg-gradient-to-r from-brand-400 to-brand-500 rounded-3xl blur-3xl opacity-20"></div>
-                        <div class="relative bg-white dark:bg-gray-800 rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl">
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-400 to-brand-500 rounded-3xl blur-3xl opacity-20 dark:opacity-30"></div>
+                        <div class="relative rounded-2xl md:rounded-3xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-2xl bg-white/95 backdrop-blur-sm border border-gray-200/60 dark:bg-gray-900/40 dark:border-white/10">
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
-                                <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-brand-50 to-brand-100 dark:from-gray-700 dark:to-gray-800 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-brand-200 dark:border-gray-600">
-                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-brand-100 dark:ring-brand-900/30">
-                                        <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                <div class="text-center p-4 sm:p-6 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-gray-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5">
+                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                                        <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                                         </svg>
                                     </div>
                                     <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3">{{ translate('secure') }}</h3>
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ translate('secure_description') }}</p>
+                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-white/70 leading-relaxed">{{ translate('secure_description') }}</p>
                                 </div>
-                                <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-green-50 to-green-100 dark:from-gray-700 dark:to-gray-800 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-green-200 dark:border-gray-600">
-                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-green-100 dark:ring-green-900/30">
-                                        <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                <div class="text-center p-4 sm:p-6 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-gray-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5">
+                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-green-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                                        <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                                         </svg>
                                     </div>
                                     <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3">{{ translate('fast') }}</h3>
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ translate('fast_description') }}</p>
+                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-white/70 leading-relaxed">{{ translate('fast_description') }}</p>
                                 </div>
-                                <div class="text-center p-4 sm:p-6 bg-gradient-to-br from-brand-50 to-brand-100 dark:from-gray-700 dark:to-gray-800 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-brand-200 dark:border-gray-600">
-                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-brand-100 dark:ring-brand-900/30">
-                                        <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                <div class="text-center p-4 sm:p-6 rounded-xl md:rounded-2xl transform hover:scale-105 transition-transform duration-300 border border-gray-200/70 bg-white/70 dark:border-white/10 dark:bg-white/5">
+                                    <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-5 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                                        <svg class="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                                         </svg>
                                     </div>
                                     <h3 class="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2 sm:mb-3">{{ translate('reliable') }}</h3>
-                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{{ translate('reliable_description') }}</p>
+                                    <p class="text-xs sm:text-sm text-gray-600 dark:text-white/70 leading-relaxed">{{ translate('reliable_description') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -361,98 +361,98 @@
                 <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4 animate-fade-in-up px-2">
                     {{ translate('platform_features') }}
                 </h2>
-                <p class="text-base mt-4 sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto animate-fade-in-up delay-100 px-4">
+                <p class="text-base mt-4 sm:text-lg md:text-xl text-gray-600 dark:text-white/70 max-w-2xl mx-auto animate-fade-in-up delay-100 px-4">
                     {{ translate('platform_features_description') }}
                 </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 md:gap-8">
                 <!-- Feature 1: Project Management -->
-                <div class="group bg-gray-50 dark:bg-gray-800 rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-100 border border-gray-200 dark:border-gray-700">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-brand-100 dark:ring-brand-900/30">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <div class="group rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-100 border border-gray-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
                         </svg>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('feature_project_management_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('feature_project_management_description') }}
                     </p>
                 </div>
 
                 <!-- Feature 2: Technical Evaluation -->
-                <div class="group bg-gray-50 dark:bg-gray-800 rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-200 border border-gray-200 dark:border-gray-700">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-green-100 dark:ring-green-900/30">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <div class="group rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-200 border border-gray-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-green-500 to-green-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('feature_technical_evaluation_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('feature_technical_evaluation_description') }}
                     </p>
                 </div>
 
                 <!-- Feature 3: Anonymous Bidding -->
-                <div class="group bg-gray-50 dark:bg-gray-800 rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-300 border border-gray-200 dark:border-gray-700">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-brand-100 dark:ring-brand-900/30">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <div class="group rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-300 border border-gray-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-brand-500 to-brand-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('feature_anonymous_bidding_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('feature_anonymous_bidding_description') }}
                     </p>
                 </div>
 
                 <!-- Feature 4: Secure Platform -->
-                <div class="group bg-gray-50 dark:bg-gray-800 rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-400 border border-gray-200 dark:border-gray-700">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-red-500 to-red-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-red-100 dark:ring-red-900/30">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <div class="group rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-400 border border-gray-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-red-500 to-red-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                         </svg>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('feature_secure_platform_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('feature_secure_platform_description') }}
                     </p>
                 </div>
 
                 <!-- Feature 5: Real-time Tracking -->
-                <div class="group bg-gray-50 dark:bg-gray-800 rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-500 border border-gray-200 dark:border-gray-700">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-blue-100 dark:ring-blue-900/30">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <div class="group rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-500 border border-gray-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                         </svg>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('feature_realtime_tracking_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('feature_realtime_tracking_description') }}
                     </p>
                 </div>
 
                 <!-- Feature 6: Multi-language Support -->
-                <div class="group bg-gray-50 dark:bg-gray-800 rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-500 border border-gray-200 dark:border-gray-700">
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-yellow-100 dark:ring-yellow-900/30">
-                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <div class="group rounded-xl md:rounded-2xl p-6 sm:p-7 md:p-8 hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 animate-fade-in-up delay-500 border border-gray-200/70 bg-white shadow-sm dark:border-white/10 dark:bg-white/5">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 sm:mb-6 group-hover:scale-110 transition-transform duration-300 shadow-xl ring-4 ring-white/80 dark:ring-white/10">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
                         </svg>
                     </div>
                     <h3 class="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('feature_multilanguage_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('feature_multilanguage_description') }}
                     </p>
                 </div>
@@ -467,7 +467,7 @@
                 <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4 px-2">
                     {{ translate('how_it_works') }}
                 </h2>
-                <p class="text-base sm:text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto px-4">
+                <p class="text-base sm:text-lg md:text-xl text-gray-600 dark:text-white/70 max-w-2xl mx-auto px-4">
                     {{ translate('how_it_works_description') }}
                 </p>
             </div>
@@ -479,16 +479,11 @@
                         <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl font-bold text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
                             1
                         </div>
-                        <div class="absolute -top-2 -right-2 w-7 h-7 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                        </div>
                     </div>
                     <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('step_create_project_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('step_create_project_description') }}
                     </p>
                 </div>
@@ -496,19 +491,14 @@
                 <!-- Step 2 -->
                 <div class="text-center group animate-fade-in-up delay-200">
                     <div class="relative mb-6 sm:mb-8">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl font-bold text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl font-bold text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
                             2
-                        </div>
-                        <div class="absolute -top-2 -right-2 w-7 h-7 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
                         </div>
                     </div>
                     <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('step_receive_bids_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('step_receive_bids_description') }}
                     </p>
                 </div>
@@ -516,19 +506,14 @@
                 <!-- Step 3 -->
                 <div class="text-center group animate-fade-in-up delay-300">
                     <div class="relative mb-6 sm:mb-8">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl font-bold text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-amber-500 to-amber-600 rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl font-bold text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
                             3
-                        </div>
-                        <div class="absolute -top-2 -right-2 w-7 h-7 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
                         </div>
                     </div>
                     <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('step_technical_evaluation_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('step_technical_evaluation_description') }}
                     </p>
                 </div>
@@ -536,19 +521,14 @@
                 <!-- Step 4 -->
                 <div class="text-center group animate-fade-in-up delay-400">
                     <div class="relative mb-6 sm:mb-8">
-                        <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-brand-500 to-brand-600 rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl font-bold text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
+                        <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl sm:text-4xl font-bold text-white shadow-xl group-hover:scale-110 transition-transform duration-300">
                             4
-                        </div>
-                        <div class="absolute -top-2 -right-2 w-7 h-7 sm:w-8 sm:h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg">
-                            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
                         </div>
                     </div>
                     <h3 class="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">
                         {{ translate('step_open_tender_title') }}
                     </h3>
-                    <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                    <p class="text-sm sm:text-base text-gray-600 dark:text-white/70 leading-relaxed">
                         {{ translate('step_open_tender_description') }}
                     </p>
                 </div>
@@ -565,10 +545,10 @@
                     <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
                         {{ translate('about_platform_title') }}
                     </h2>
-                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                    <p class="text-lg text-gray-600 dark:text-white/70 mb-6 leading-relaxed">
                         {{ translate('about_platform_description') }}
                     </p>
-                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed">
+                    <p class="text-lg text-gray-600 dark:text-white/70 mb-8 leading-relaxed">
                         {{ translate('about_platform_mission') }}
                     </p>
                     <div class="space-y-4">
@@ -605,25 +585,25 @@
                     </div>
                 </div>
                 <div class="animate-slide-in-right mt-7">
-                    <div class="bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 rounded-3xl p-8 md:p-12 text-white shadow-2xl transform hover:scale-105 transition-transform duration-300">
-                        <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                    <div class="bg-gradient-to-br from-brand-700 via-brand-800 to-gray-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                        <h3 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-6">
                             {{ translate('platform_statistics') }}
                         </h3>
 
 
 
                         <div class="space-y-6">
-                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ number_format($stats['active_projects'] ?? 0) }}</div>
-                                <div class="text-gray-600 dark:text-gray-400 text-lg">{{ translate('stat_active_projects_label') }}</div>
+                            <div class="rounded-xl border border-white/10 bg-white/12 backdrop-blur-sm p-6">
+                                <div class="mb-2 text-5xl font-bold text-white">{{ number_format($stats['active_projects'] ?? 0) }}</div>
+                                <div class="text-lg text-white/80">{{ translate('stat_active_projects_label') }}</div>
                             </div>
-                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ number_format($stats['contractors'] ?? 0) }}</div>
-                                <div class="text-gray-600 dark:text-gray-400 text-lg">{{ translate('stat_registered_contractors_label') }}</div>
+                            <div class="rounded-xl border border-white/10 bg-white/12 backdrop-blur-sm p-6">
+                                <div class="mb-2 text-5xl font-bold text-white">{{ number_format($stats['contractors'] ?? 0) }}</div>
+                                <div class="text-lg text-white/80">{{ translate('stat_registered_contractors_label') }}</div>
                             </div>
-                            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                                <div class="text-5xl font-bold mb-2 text-gray-900 dark:text-white">{{ number_format($stats['completed_tenders'] ?? 0) }}</div>
-                                <div class="text-gray-600 dark:text-gray-400 text-lg">{{ translate('stat_successful_tenders_label') }}</div>
+                            <div class="rounded-xl border border-white/10 bg-white/12 backdrop-blur-sm p-6">
+                                <div class="mb-2 text-5xl font-bold text-white">{{ number_format($stats['completed_tenders'] ?? 0) }}</div>
+                                <div class="text-lg text-white/80">{{ translate('stat_successful_tenders_label') }}</div>
                             </div>
                         </div>
                     </div>
@@ -633,19 +613,19 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="mt-7 py-16 sm:py-20 md:py-24 lg:py-28 bg-gradient-to-r from-brand-500 via-brand-600 to-brand-700 relative overflow-hidden">
+    <section class="mt-7 py-16 sm:py-20 md:py-24 lg:py-28 bg-gradient-to-r from-brand-700 via-brand-800 to-gray-900 relative overflow-hidden">
         <div class="absolute inset-0 opacity-20">
             <div class="absolute inset-0" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 40px 40px;"></div>
         </div>
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-4 sm:mb-6 animate-fade-in-up px-2">
+            <h2 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6 animate-fade-in-up px-2">
 
 
                 {{ translate('ready_to_get_started') }}
             </h2>
 
 
-            <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-gray-800 dark:text-gray-400 mb-8 sm:mb-10 max-w-2xl mx-auto animate-fade-in-up delay-100 px-4">
+            <p class="text-base sm:text-lg md:text-xl lg:text-2xl text-white/80 mb-8 sm:mb-10 max-w-2xl mx-auto animate-fade-in-up delay-100 px-4">
                 {{ translate('cta_description') }}
             </p>
 
@@ -658,8 +638,8 @@
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 animate-fade-in-up delay-200 px-4">
 
                 <a href="{{ route('client.register') }}"
-                   class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 text-brand-500  bg-white hover:bg-grey-600 text-lg rounded-xl font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center justify-center space-x-2 {{ $isRTL ? 'space-x-reverse' : '' }}">
-                    <svg class="w-5 h-5 text-brand-500 dark:text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                   class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white text-brand-700 rounded-xl font-semibold text-base sm:text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl hover:bg-white/90 flex items-center justify-center space-x-2 {{ $isRTL ? 'space-x-reverse' : '' }}">
+                    <svg class="w-5 h-5 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                     </svg>
 
