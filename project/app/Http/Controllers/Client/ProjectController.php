@@ -460,16 +460,16 @@ class ProjectController extends Controller
             // Convert local deadline to chain-time perspective using signed drift.
             $deadlineTsOnChain = (int) ($deadlineTs - $driftSigned);
 
-//            if ($deadlineTsOnChain <= ($chainNow + 3600 + $timeBufferSeconds)) {
-//                $msg = translate('please_fix_errors');
-//                $errors = ['deadline' => [translate('deadline') . ' must be at least 1 hour from now.']];
-//
-//                if ($request->ajax() || $request->wantsJson()) {
-//                    return response()->json(['success' => false, 'message' => $msg, 'errors' => $errors], 422);
-//                }
-//
-//                return redirect()->back()->withErrors($errors)->withInput();
-//            }
+            if ($deadlineTsOnChain <= ($chainNow + 3600 + $timeBufferSeconds)) {
+                $msg = translate('please_fix_errors');
+                $errors = ['deadline' => [translate('deadline') . ' must be at least 1 hour from now.']];
+
+                if ($request->ajax() || $request->wantsJson()) {
+                    return response()->json(['success' => false, 'message' => $msg, 'errors' => $errors], 422);
+                }
+
+                return redirect()->back()->withErrors($errors)->withInput();
+            }
         }
 
         // Decode and validate conditions
@@ -1779,4 +1779,3 @@ class ProjectController extends Controller
             ->with('success', translate('project_opened_successfully'));
     }
 }
-

@@ -1,79 +1,92 @@
-# Blockchain Integration Setup - Complete ✅
+# إعداد تكامل البلوك تشين - مكتمل
 
-## Summary
+## الملخص
 
-Your TrustTender smart contract deployment data has been successfully integrated into the Laravel project. All deployment information, contract ABI, and service methods are now properly configured.
+تم دمج بيانات نشر العقد الذكي الخاص بمشروع TrustTender داخل مشروع Laravel بنجاح. يشمل ذلك إعدادات الشبكة، وملف ABI، ومعلومات النشر، وربط الخدمة الخلفية بالعقد.
 
-## What Was Done
+## ما الذي تم تنفيذه
 
-### 1. Configuration Files Created
+### 1. إنشاء ملفات الإعداد
 
-- **`config/blockchain.php`** - Main blockchain configuration file
-  - Contract address: `0xf6fC7Eb894806c4dce009B5Dd383d9b4b22E6A30`
-  - Network settings (Polygon)
-  - Deployment information
-  - Admin wallet configuration
+- تم إعداد ملف [`config/blockchain.php`](config/blockchain.php) ليكون الملف الرئيسي لإعدادات البلوك تشين.
+- يحتوي الملف على:
+  - عنوان العقد الذكي
+  - إعدادات الشبكة
+  - معلومات النشر
+  - إعدادات محفظة المدير
 
-### 2. Contract Files Saved
+### 2. حفظ ملفات العقد
 
-- **`storage/app/blockchain/TrustTender.abi.json`** - Complete ABI for contract interaction
-- **`storage/app/blockchain/deployment-info.json`** - Deployment transaction details
-- **`storage/app/blockchain/README.md`** - Documentation for blockchain files
+- [`storage/app/blockchain/TrustTender.abi.json`](storage/app/blockchain/TrustTender.abi.json)
+  - يحتوي على ABI الكامل اللازم للتعامل مع العقد.
+- [`storage/app/blockchain/deployment-info.json`](storage/app/blockchain/deployment-info.json)
+  - يحتوي على تفاصيل عملية النشر.
+- [`storage/app/blockchain/README.md`](storage/app/blockchain/README.md)
+  - توثيق إضافي لملفات البلوك تشين.
 
-### 3. Service Updated
+### 3. تحديث خدمة البلوك تشين
 
-- **`app/Services/BlockchainService.php`** - Enhanced with:
-  - Real contract address from config
-  - ABI loading from file
-  - Complete method signatures matching your contract:
-    - `createProject()` - Save the project on blockchain; the creation transaction hash is stored on the project record
-    - `submitBid()` - Submit bids with bidHash and technicalHash
-    - `updateTechnicalEvaluation()` - Update technical evaluation status
-    - `closeProject()` - Close projects
-    - `openProject()` - Open project on-chain (with projectInfoHash verification)
-    - `selectWinner()` - Select winning bid on-chain (called as part of the open-project process)
-    - `getBidHashes()` - Retrieve bid hashes for verification
-    - `verifyBidIntegrity()` - Verify bid hash integrity
-    - `getBidsCount()` - Get number of bids
+تم تحديث الملف [`app/Services/BlockchainService.php`](app/Services/BlockchainService.php) بحيث يدعم:
 
-## Client Flow: Open Project = Open + Select Winner
+- قراءة عنوان العقد من الإعدادات
+- تحميل ABI من الملف
+- دعم الدوال الأساسية للعقد مثل:
+  - `createProject()`
+  - `submitBid()`
+  - `updateTechnicalEvaluation()`
+  - `closeProject()`
+  - `openProject()`
+  - `selectWinner()`
+  - `getBidHashes()`
+  - `verifyBidIntegrity()`
+  - `getBidsCount()`
 
-The **Open project** process is when the blockchain selects the winner. In one client action:
+## تدفق العميل: فتح المشروع = فتح + اختيار الفائز
 
-1. **openProject(projectId, projectInfoHash)** – The client signs a transaction to open the project on-chain (contract verifies `projectInfoHash`).
-2. **selectWinner(projectId)** – The client signs a second transaction; the contract selects the winning bid from bids that passed technical evaluation.
+عند فتح المناقصة بعد انتهاء الموعد النهائي، يتم عادة تنفيذ خطوتين:
 
-Both transactions are triggered from the same "Open tender" page; the app sends both tx hashes and winner data to the backend, then marks the project as completed.
+1. `openProject(projectId, projectInfoHash)`
+   - يوقّع العميل معاملة فتح المشروع على السلسلة.
+   - يقوم العقد بالتحقق من `projectInfoHash`.
 
-## Project on Blockchain
+2. `selectWinner(projectId)`
+   - يوقّع العميل معاملة ثانية لاختيار الفائز.
+   - يقوم العقد باختيار أقل عرض مطابق للشروط الفنية.
 
-When a project is created, it is **saved on the blockchain** and has a **transaction hash**. The app stores:
+في التطبيق يمكن استدعاء هاتين العمليتين من نفس صفحة فتح المناقصة، ثم تُرسل المعرفات والنتائج إلى الخادم ليتم تحديث حالة المشروع.
 
-- **`transaction_hash`** – The creation transaction hash (project created on-chain).
-- **`on_chain_id`** – The project ID on the contract (used for bids, open, selectWinner).
+## المشروع على البلوك تشين
 
-So each project record is tied to an on-chain creation tx and can be referenced by `on_chain_id` for all later blockchain operations.
+عند إنشاء المشروع على السلسلة يتم تخزين:
 
-## Deployment Information
+- `transaction_hash`
+  - هاش معاملة إنشاء المشروع على البلوك تشين.
+- `on_chain_id`
+  - المعرّف الذي يستخدمه العقد الذكي للإشارة إلى المشروع في العمليات اللاحقة.
 
+وبذلك يصبح كل مشروع في قاعدة البيانات مرتبطًا بنسخته الموجودة على السلسلة.
+
+## معلومات النشر
+
+```text
+عنوان العقد: 0xf6fC7Eb894806c4dce009B5Dd383d9b4b22E6A30
+الشبكة: Polygon
+معرّف السلسلة: 137
+هاش معاملة النشر: 0x6ba7d8b4a2a3d307b8d13ef3975067e4b43487aa9bcf95bd4926d762def5dcd7
+رقم البلوك: 32868645
+عنوان المدير/الناشر: 0x86EE1f1A488257AF65dC0cbD2118aA10C4B0d491
 ```
-Contract Address: 0xf6fC7Eb894806c4dce009B5Dd383d9b4b22E6A30
-Network: Polygon (Chain ID: 137)
-Transaction Hash: 0x6ba7d8b4a2a3d307b8d13ef3975067e4b43487aa9bcf95bd4926d762def5dcd7
-Block Number: 32868645
-Deployer/Admin: 0x86EE1f1A488257AF65dC0cbD2118aA10C4B0d491
-Gas Used: 3,175,152
-Status: ✅ Successfully Deployed
-```
 
-## Next Steps
+ملاحظة: إذا كنت تعمل الآن على شبكة Amoy أو على عقد أحدث، فاحرص على أن تكون القيم في `.env` متطابقة مع العقد الحالي الفعلي.
 
-### 1. Update Environment Variables
+## الخطوات التالية
 
-Add these to your `.env` file:
+### 1. تحديث متغيرات البيئة
+
+أضف أو حدّث القيم داخل ملف `.env`:
 
 ```env
-# Blockchain Configuration
+# إعدادات البلوك تشين
 BLOCKCHAIN_ENABLED=true
 BLOCKCHAIN_NETWORK=polygon
 BLOCKCHAIN_CHAIN_ID=137
@@ -85,110 +98,120 @@ BLOCKCHAIN_DEPLOYMENT_BLOCK_HASH=0x770ad666100625818ef95ab65c72a0e93235baa8eb82e
 BLOCKCHAIN_DEPLOYER_ADDRESS=0x86EE1f1A488257AF65dC0cbD2118aA10C4B0d491
 BLOCKCHAIN_ADMIN_ADDRESS=0x86EE1f1A488257AF65dC0cbD2118aA10C4B0d491
 
-# ⚠️ SECURITY: Never commit this to version control!
+# لا تقم برفع المفتاح الخاص إلى Git
 BLOCKCHAIN_ADMIN_PRIVATE_KEY=your_private_key_here
 ```
 
-### 2. Install Web3 Library (When Ready)
+### 2. تثبيت Web3 عند الحاجة
 
-To enable actual blockchain interactions, install a PHP Web3 library:
+إذا أردت تنفيذ اتصالات فعلية من PHP مباشرة:
 
 ```bash
 composer require web3p/web3.php
 ```
 
-Or use a Node.js microservice with ethers.js for better reliability.
+أو يمكنك الاعتماد على سكربتات Node.js باستخدام `ethers.js`، وغالبًا يكون هذا الخيار أكثر استقرارًا ومرونة.
 
-### 3. Current Status
+### 3. الحالة الحالية
 
-The service is currently in **STUB MODE** (logging only, no actual blockchain calls). This allows you to:
-- Test your application flow
-- See what blockchain calls would be made
-- Develop without blockchain connection
+إذا كانت الخدمة تعمل في وضع تجريبي أو غير مكتمل الربط، فهذا يعني أنك تستطيع:
 
-To enable actual blockchain interactions:
-1. Install Web3 library
-2. Set `BLOCKCHAIN_ENABLED=true` in `.env`
-3. Configure RPC URL
-4. Set admin private key securely
+- اختبار تدفق التطبيق
+- مراقبة الاستدعاءات المتوقعة
+- تطوير الواجهة والخادم قبل ربط الشبكة بالكامل
 
-### 4. Verify Contract on PolygonScan
+ولتفعيل الربط الفعلي:
 
-For transparency and security, verify your contract:
+1. فعّل `BLOCKCHAIN_ENABLED=true`
+2. حدّد `BLOCKCHAIN_RPC_URL` الصحيح
+3. ضع المفتاح الخاص للمدير بشكل آمن
+4. تأكد من أن عنوان العقد وملف ABI يخصّان نفس العقد
 
-1. Visit: https://polygonscan.com/address/0xf6fC7Eb894806c4dce009B5Dd383d9b4b22E6A30
-2. Click "Contract" → "Verify and Publish"
-3. Upload `contract.sol`
-4. Select compiler: **Solidity 0.8.19**
-5. Complete verification
+### 4. توثيق العقد على PolygonScan
 
-## Integration Points
+لزيادة الشفافية:
 
-### In Your Controllers
+1. افتح صفحة العقد على PolygonScan أو Amoy حسب الشبكة المستخدمة.
+2. اختر `Verify and Publish`.
+3. ارفع الملف [`contract.sol`](contract.sol).
+4. استخدم نفس نسخة Solidity التي تم بها النشر.
+5. أكمل خطوات التوثيق.
 
-You can now use `BlockchainService` in your controllers:
+## نقاط التكامل داخل الكنترولرز
+
+يمكنك استدعاء خدمة البلوك تشين من أي Controller مثلًا:
 
 ```php
 use App\Services\BlockchainService;
 
-// In ProjectController::store()
 $blockchain = app(BlockchainService::class);
+
 $txHash = $blockchain->createProject(
     projectId: $project->id,
     clientAddress: $project->client->wallet_address,
     deadlineTimestamp: $project->deadline->timestamp,
     minAmount: $project->min_amount,
-    maxAmount: $project->max_amount
+    maxAmount: $project->max_amount,
+    projectInfoHash: $projectInfoHash
 );
+```
 
-// In BidController::store()
+ولإرسال عرض:
+
+```php
+use App\Services\BlockchainService;
+
 $blockchain = app(BlockchainService::class);
+
 $txHash = $blockchain->submitBid(
     projectId: $project->id,
-    bidHash: $bidHash, // SHA-256 of encrypted file
-    technicalHash: $technicalHash, // SHA-256 of conditions
+    bidHash: $bidHash,
+    technicalHash: $technicalHash,
     amount: $bid->amount
 );
 ```
 
-## File Structure
+## هيكل الملفات
 
-```
+```text
 project/
 ├── config/
-│   └── blockchain.php                    # Configuration
+│   └── blockchain.php
 ├── app/Services/
-│   └── BlockchainService.php             # Service class
+│   └── BlockchainService.php
 ├── storage/app/blockchain/
-│   ├── TrustTender.abi.json              # Contract ABI
-│   ├── deployment-info.json              # Deployment details
-│   └── README.md                         # Documentation
-└── contract.sol                          # Source code (root)
+│   ├── TrustTender.abi.json
+│   ├── deployment-info.json
+│   └── README.md
+└── contract.sol
 ```
 
-## Security Notes
+## ملاحظات أمنية
 
-1. **Private Key**: Never commit the admin private key to version control
-2. **Environment Variables**: Store sensitive data in `.env` only
-3. **Access Control**: Ensure only authorized users can trigger admin functions
-4. **Rate Limiting**: Implement rate limits on blockchain transaction endpoints
-5. **Error Handling**: All blockchain methods have comprehensive error handling and logging
+1. لا ترفع المفتاح الخاص إلى المستودع.
+2. احفظ الأسرار داخل `.env` فقط.
+3. تأكد من أن العمليات الإدارية لا يستطيع تنفيذها إلا المستخدمون المخولون.
+4. طبّق قيودًا على المعدل `Rate Limiting` على نقاط نهاية المعاملات.
+5. سجّل الأخطاء في `laravel.log` لتسهيل التشخيص.
 
-## Testing
+## الاختبار
 
-The service logs all operations in stub mode. Check `storage/logs/laravel.log` to see:
-- What blockchain calls would be made
-- Transaction parameters
-- Contract addresses and methods
+يمكنك تتبع سلوك النظام من خلال:
 
-## Support
+- ملف السجل: `storage/logs/laravel.log`
+- فحص:
+  - المعاملة المرسلة
+  - بارامترات العقد
+  - عنوان العقد
+  - نتيجة الاستدعاء أو الخطأ
 
-- Contract ABI: `storage/app/blockchain/TrustTender.abi.json`
-- Deployment Info: `storage/app/blockchain/deployment-info.json`
-- Service Class: `app/Services/BlockchainService.php`
-- Configuration: `config/blockchain.php`
+## الدعم والمراجع داخل المشروع
+
+- ABI: [`storage/app/blockchain/TrustTender.abi.json`](storage/app/blockchain/TrustTender.abi.json)
+- معلومات النشر: [`storage/app/blockchain/deployment-info.json`](storage/app/blockchain/deployment-info.json)
+- خدمة البلوك تشين: [`app/Services/BlockchainService.php`](app/Services/BlockchainService.php)
+- إعدادات الشبكة: [`config/blockchain.php`](config/blockchain.php)
 
 ---
 
-**Status**: ✅ Setup Complete - Ready for Integration
-
+**الحالة الحالية:** الإعداد الأساسي مكتمل وجاهز للربط أو التوسعة بحسب بيئة التشغيل الحالية.

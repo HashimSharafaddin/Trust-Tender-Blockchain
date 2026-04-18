@@ -1,0 +1,40 @@
+{
+  "contract": {
+    "name": "TrustTender",
+    "version": "1.0.0",
+    "address": "0x122400B4729494e79DA1A4dAD8031eFf5DA26C5C",
+    "network": "Polygon",
+    "chain_id": 137
+  },
+  "deployment": {
+    "status": "success",
+    "transaction_hash": "0x799220e8cbf525530c1eb0abb9eaefb1412744218625da0865a8b2851b85b8b1",
+    "block_number": 33996583,
+    "block_hash": "0x770ad666100625818ef95ab65c72a0e93235baa8eb82ec74a5c775b8f5f476e7",
+    "deployer_address": "0xe6Fe6bD3b92f93e9141b2d87923c48c5dDC79937",
+    "gas_used": 3175152,
+    "deployed_at": "2025-01-20T00:00:00Z"
+  },
+  "events": [
+    {
+      "name": "AdminTransferred",
+      "from": "0x0000000000000000000000000000000000000000",
+      "to": "0xe6Fe6bD3b92f93e9141b2d87923c48c5dDC79937",
+      "topic": "0xf8ccb027dfcd135e000e9d45e6cc2d662578a8825d4c45b5e32e0adf67e79ec6"
+    }
+  ],
+  "admin": {
+    "address": "0xe6Fe6bD3b92f93e9141b2d87923c48c5dDC79937",
+    "note": "This address has admin privileges on the contract. Keep the private key secure."
+  },
+  "verification": {
+    "status": "pending",
+    "note": "Contract source code should be verified on PolygonScan for transparency and security."
+  },
+  "notes": [
+    "Contract deployed successfully via Remix IDE",
+    "Admin address is set to the deployer address",
+    "Contract is ready for integration with Laravel application",
+    "Ensure admin private key is stored securely in environment variables (never commit to version control)"
+  ]
+}

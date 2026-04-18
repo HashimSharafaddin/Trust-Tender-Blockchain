@@ -87,7 +87,43 @@ export async function getContractWithSigner(cfg = null) {
     const provider = new BrowserProvider(window.ethereum);
     const signer = await provider.getSigner();
     const contract = new Contract(cfg.contractAddress, cfg.abi, signer);
-    return { contract, signer };
+    return { contract, signer, provider };
+}
+
+/**
+ * Build transaction fee overrides from the connected wallet/provider.
+ * Some EVM networks reject wallet defaults when the priority fee is below
+ * their minimum accepted gas price, so we force sane values from RPC data.
+ * @param {BrowserProvider} provider
+ * @returns {Promise<Record<string, bigint>>}
+ */
+async function getTxOverrides(provider) {
+    const overrides = {};
+    const feeData = await provider.getFeeData();
+
+    let rpcGasPrice = null;
+    try {
+        rpcGasPrice = BigInt(await provider.send('eth_gasPrice', []));
+    } catch (_) {}
+
+    const gasPrice = rpcGasPrice ?? feeData.gasPrice ?? null;
+    if (gasPrice && gasPrice > 0n) {
+        overrides.gasPrice = gasPrice;
+    }
+
+    if (feeData.maxPriorityFeePerGas != null || feeData.maxFeePerGas != null || rpcGasPrice != null) {
+        const minPriority = rpcGasPrice ?? feeData.maxPriorityFeePerGas ?? gasPrice ?? null;
+        const priorityFee = minPriority && minPriority > 0n ? minPriority : null;
+        const maxFeeCandidate = feeData.maxFeePerGas ?? gasPrice ?? priorityFee ?? null;
+        const maxFee = maxFeeCandidate && priorityFee
+            ? (maxFeeCandidate > priorityFee ? maxFeeCandidate : priorityFee)
+            : maxFeeCandidate;
+
+        if (priorityFee) overrides.maxPriorityFeePerGas = priorityFee;
+        if (maxFee) overrides.maxFeePerGas = maxFee;
+    }
+
+    return overrides;
 }
 
 /**
@@ -159,7 +195,8 @@ function toBytes32(hash) {
  */
 export async function createProject(projectId, clientAddress, deadline, minAmount, maxAmount, projectInfoHash) {
     const cfg = await ensureWalletAndNetwork();
-    const { contract } = await getContractWithSigner(cfg);
+    const { contract, provider } = await getContractWithSigner(cfg);
+    const overrides = await getTxOverrides(provider);
     const tx = await contract.createProject(
         BigInt(projectId),
         clientAddress,
@@ -167,6 +204,7 @@ export async function createProject(projectId, clientAddress, deadline, minAmoun
         BigInt(minAmount),
         BigInt(maxAmount),
         toBytes32(projectInfoHash),
+        overrides,
     );
     const receipt = await tx.wait();
     return { transactionHash: tx.hash, receipt };
@@ -182,7 +220,8 @@ export async function createProject(projectId, clientAddress, deadline, minAmoun
  */
 export async function submitBid(projectOnChainId, bidHash, technicalHash, amount) {
     const cfg = await ensureWalletAndNetwork();
-    const { contract } = await getContractWithSigner(cfg);
+    const { contract, provider } = await getContractWithSigner(cfg);
+    const overrides = await getTxOverrides(provider);
     const bidHash32 = toBytes32(bidHash);
     const technicalHash32 = toBytes32(technicalHash);
     const tx = await contract.submitBid(
@@ -190,6 +229,7 @@ export async function submitBid(projectOnChainId, bidHash, technicalHash, amount
         bidHash32,
         technicalHash32,
         BigInt(amount),
+        overrides,
     );
     const receipt = await tx.wait();
     return { transactionHash: tx.hash, receipt };
@@ -202,8 +242,9 @@ export async function submitBid(projectOnChainId, bidHash, technicalHash, amount
  */
 export async function openProject(projectOnChainId, projectInfoHash) {
     const cfg = await ensureWalletAndNetwork();
-    const { contract } = await getContractWithSigner(cfg);
-    const tx = await contract.openProject(BigInt(projectOnChainId), toBytes32(projectInfoHash));
+    const { contract, provider } = await getContractWithSigner(cfg);
+    const overrides = await getTxOverrides(provider);
+    const tx = await contract.openProject(BigInt(projectOnChainId), toBytes32(projectInfoHash), overrides);
     const receipt = await tx.wait();
     return { transactionHash: tx.hash, receipt };
 }
@@ -215,8 +256,9 @@ export async function openProject(projectOnChainId, projectInfoHash) {
  */
 export async function selectWinner(projectOnChainId) {
     const cfg = await ensureWalletAndNetwork();
-    const { contract } = await getContractWithSigner(cfg);
-    const tx = await contract.selectWinner(BigInt(projectOnChainId));
+    const { contract, provider } = await getContractWithSigner(cfg);
+    const overrides = await getTxOverrides(provider);
+    const tx = await contract.selectWinner(BigInt(projectOnChainId), overrides);
     const receipt = await tx.wait();
     let winner = null;
     let winningAmount = null;
@@ -258,11 +300,13 @@ export async function selectWinner(projectOnChainId) {
  */
 export async function updateTechnicalEvaluation(projectOnChainId, bidderAddress, matched) {
     const cfg = await ensureWalletAndNetwork();
-    const { contract } = await getContractWithSigner(cfg);
+    const { contract, provider } = await getContractWithSigner(cfg);
+    const overrides = await getTxOverrides(provider);
     const tx = await contract.updateTechnicalEvaluation(
         BigInt(projectOnChainId),
         bidderAddress,
         matched,
+        overrides,
     );
     const receipt = await tx.wait();
     return { transactionHash: tx.hash, receipt };
@@ -278,8 +322,9 @@ export async function updateTechnicalEvaluation(projectOnChainId, bidderAddress,
  */
 export async function openProjectAndSelectWinner(projectOnChainId, projectInfoHash) {
     const cfg = await ensureWalletAndNetwork();
-    const { contract } = await getContractWithSigner(cfg);
-    const tx = await contract.openProjectAndSelectWinner(BigInt(projectOnChainId), toBytes32(projectInfoHash));
+    const { contract, provider } = await getContractWithSigner(cfg);
+    const overrides = await getTxOverrides(provider);
+    const tx = await contract.openProjectAndSelectWinner(BigInt(projectOnChainId), toBytes32(projectInfoHash), overrides);
     const receipt = await tx.wait();
 
     let winner = null;

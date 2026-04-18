@@ -18,9 +18,9 @@ return [
     |--------------------------------------------------------------------------
     */
 
-    'network' => env('BLOCKCHAIN_NETWORK', 'polygon'), // polygon, ethereum, bsc, etc.
+    'network' => env('BLOCKCHAIN_NETWORK', 'amoy'), // polygon, ethereum, bsc, etc.
 
-    'chain_id' => env('BLOCKCHAIN_CHAIN_ID', '137'), // Polygon Mainnet: 137, Mumbai: 80001
+    'chain_id' => env('BLOCKCHAIN_CHAIN_ID', '80002'), // Polygon Mainnet: 137, Mumbai: 80001, Amoy: 80002
 
     // RPC URL - must support eth_getTransactionReceipt (drpc.org polygon-amoy does NOT). Test with: node scripts/blockchain/test-rpc-endpoint.mjs <url>
     'rpc_url' => env('BLOCKCHAIN_RPC_URL', 'https://rpc-amoy.polygon.technology'),
@@ -32,14 +32,14 @@ return [
     */
 
     'contract' => [
-        'address' => env('BLOCKCHAIN_CONTRACT_ADDRESS', '0xf6fC7Eb894806c4dce009B5Dd383d9b4b22E6A30'),
+        'address' => env('BLOCKCHAIN_CONTRACT_ADDRESS', '0x122400B4729494e79DA1A4dAD8031eFf5DA26C5C'),
         'name' => 'TrustTender',
         'version' => '1.0.0',
         'deployment' => [
-            'transaction_hash' => env('BLOCKCHAIN_DEPLOYMENT_TX', '0x6ba7d8b4a2a3d307b8d13ef3975067e4b43487aa9bcf95bd4926d762def5dcd7'),
-            'block_number' => env('BLOCKCHAIN_DEPLOYMENT_BLOCK', '32868645'),
-            'block_hash' => env('BLOCKCHAIN_DEPLOYMENT_BLOCK_HASH', '0x770ad666100625818ef95ab65c72a0e93235baa8eb82ec74a5c775b8f5f476e7'),
-            'deployer_address' => env('BLOCKCHAIN_DEPLOYER_ADDRESS', '0x86EE1f1A488257AF65dC0cbD2118aA10C4B0d491'),
+            'transaction_hash' => env('BLOCKCHAIN_DEPLOYMENT_TX', '0x58a26da0ef2a19eb604f0b8e114d8bb68119279fcdcd05fbbe2ed5f039387658'),
+            'block_number' => env('BLOCKCHAIN_DEPLOYMENT_BLOCK', '33996583'),
+            'block_hash' => env('BLOCKCHAIN_DEPLOYMENT_BLOCK_HASH', '0x799220e8cbf525530c1eb0abb9eaefb1412744218625da0865a8b2851b85b8b1'),
+            'deployer_address' => env('BLOCKCHAIN_DEPLOYER_ADDRESS', '0xe6Fe6bD3b92f93e9141b2d87923c48c5dDC79937'),
             'deployed_at' => env('BLOCKCHAIN_DEPLOYED_AT', '2025-01-20T00:00:00Z'),
         ],
     ],
@@ -55,7 +55,7 @@ return [
     */
 
     'admin' => [
-        'address' => env('BLOCKCHAIN_ADMIN_ADDRESS', '0x86EE1f1A488257AF65dC0cbD2118aA10C4B0d491'),
+        'address' => env('BLOCKCHAIN_ADMIN_ADDRESS', '0xe6Fe6bD3b92f93e9141b2d87923c48c5dDC79937'),
         'private_key' => env('BLOCKCHAIN_ADMIN_PRIVATE_KEY', ''), // NEVER commit this to version control
     ],
 
@@ -103,7 +103,7 @@ return [
     */
 
     'events' => [
-        'enabled' => env('BLOCKCHAIN_EVENTS_ENABLED', false),
+        'enabled' => env('BLOCKCHAIN_EVENTS_ENABLED', true),
         'sync_interval' => env('BLOCKCHAIN_EVENTS_SYNC_INTERVAL', 60), // seconds
     ],
 
